@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>问卷/调研数据 · 完整报告样板（合成数据 16 页）</title>
+<meta name="description" content="问卷与调研数据统计分析的完整报告样板：描述统计、信度α、相关矩阵、回归与β图、分组差异、结论建议，共 16 页，数字与图表全部按数据现算，可复核。">
+<style>
+:root{--bg:#fbfbfa;--fg:#1a1a1a;--mut:#666;--line:#e3e3e0;--accent:#0b6b4f;--card:#fff}
+@media (prefers-color-scheme:dark){
+:root{--bg:#16161a;--fg:#e8e8e6;--mut:#a0a0a0;--line:#2c2c31;--accent:#5ad1a4;--card:#1d1d22}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:22px;line-height:1.35;margin:8px 0 14px}
+h2{font-size:18px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+blockquote{margin:12px 0;padding:10px 12px;border-left:3px solid var(--accent);
+background:var(--card);color:var(--mut);font-size:14px;border-radius:0 6px 6px 0}
+blockquote p{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:var(--card);font-weight:600}
+code{background:var(--card);padding:1px 5px;border-radius:4px;font-size:13px;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+ol,ul{padding-left:22px}li{margin:6px 0}
+.foot{color:var(--mut);font-size:13px}
+.badge{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--accent);
+border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+padding:9px 16px;border-radius:8px;font-size:14px;margin:8px 8px 8px 0}
+</style></head>
+<body><div class="wrap">
+<h1>问卷 / 调研数据统计分析 · 完整报告样板<span class="badge">合成数据</span></h1>
+
+<blockquote>
+<p>这不是宣传稿，就是交付结构本身：<strong>16 页 A4</strong>，从摘要到附录，数字与图表全部按数据现算、报告里写清口径，可复核。<br>
+本页样例使用<strong>合成数据</strong>（教学用模拟问卷），不含任何真实客户资料；你的数据只会出现在你自己的报告里。</p>
+</blockquote>
+
+<p><a class="btn" href="questionnaire-report.pdf">下载 16 页样板 PDF</a>
+<a class="btn" href="#spec">看章节与口径</a></p>
+
+<h2>一、报告长什么样（章节）</h2>
+<table>
+<thead><tr><th>章节</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>封面 / 摘要</td><td>研究对象、样本量、核心发现 3–5 条（每条都给数）</td></tr>
+<tr><td>一、研究背景与目的</td><td>你要回答的问题拆成可检验的几条</td></tr>
+<tr><td>二、数据与方法</td><td>样本构成表、方法口径表（每个统计量怎么算、缺测怎么处理）</td></tr>
+<tr><td>三、样本描述</td><td>KPI + 描述统计表 + 均值条形图 + 各题分布直方图</td></tr>
+<tr><td>四、信度</td><td>Cronbach α 表 + <strong>逐题「删除后 α」</strong>（哪题拖后腿一眼看到）</td></tr>
+<tr><td>五、相关分析</td><td>相关矩阵（含显著性标注）+ 关键变量散点与拟合线</td></tr>
+<tr><td>六、回归</td><td>系数表（β / t / p / 共线性）+ 标准化 β 图 + 结果解读</td></tr>
+<tr><td>七、分组差异</td><td>按性别/年级/分组变量的均值与检验 + 柱图</td></tr>
+<tr><td>八、结论与建议</td><td>结论、结论边界（哪些话不能说）、可执行建议</td></tr>
+<tr><td>附录 A–D</td><td>数据质量与缺失、复算方法、逐题描述、术语表</td></tr>
+</tbody></table>
+
+<h2 id="spec">二、口径与边界</h2>
+<ul>
+<li><strong>能做</strong>：描述统计、交叉表、信度效度、相关、t 检验/方差分析、回归、中介与调节、因子与聚类、图表可视化、结果文字解读。</li>
+<li><strong>不做</strong>：不代写论文正文、不伪造或修改原始观测、不承诺任何结论或显著性结果。数据本身不支持某条结论，报告里会直接写「这条不成立」。</li>
+<li><strong>交付</strong>：PDF 成文 + 可编辑件 + 清洗后 CSV + 作图原始数据；含 1 次免费修改（口径或图表）。</li>
+<li><strong>价格</strong>：¥99 起为「统计 + 图表 + 结果解读」档；15–20 页完整调研报告按题目数与样本量另议，先说口径再报价，不盲报。</li>
+</ul>
+
+<h2>三、流程</h2>
+<ol>
+<li>你发题目与数据（xlsx / csv / .sav / 导出截图都行）；</li>
+<li>我回：能不能做、要多久、确认价（做不了直接说不做）；</li>
+<li>确认后交付第一版；口径或图表调整 1 次免费；</li>
+<li>数据不外传、不存网盘，交付后删原件。</li>
+</ol>
+
+<p class="foot">本页样板：16 页 A4、合成数据、正文带声明；PDF 内所有统计量均由脚本现算，未手工改动。<br>
+同类数据类样板：<a href="sample-case.html">A股策略体检样板</a> · <a href="paper-sample-2p.pdf">两页实证输出样板</a></p>
+</div></body></html>
