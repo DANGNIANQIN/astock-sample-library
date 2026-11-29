@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股首板成交额与次日再涨停率：成交额越小越容易连板？（实测）</title>
+<meta name="description" content="首板按成交额分层实测（2023-01-03→2026-11-27，49,035 个首板样本）：小于 1 亿的次日再涨停率 25.5%，大于 10 亿的 14.7%。附分层表、机制解释与口径边界。">
+<style>
+body{max-width:860px;margin:2rem auto;padding:0 1rem;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1c1c1e}
+h1{font-size:1.6rem;line-height:1.3}h2{margin-top:2.2rem;border-left:4px solid #0a84ff;padding-left:.6rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem}
+th,td{border:1px solid #d8d8dc;padding:.45rem .6rem;text-align:left}th{background:#f5f5f7}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+code{background:#f2f2f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.note{background:#fff8e6;border-left:4px solid #f5a623;padding:.7rem .9rem;margin:1rem 0}
+.ok{background:#f0fff4;border-left:4px solid #2f9e44;padding:.7rem .9rem;margin:1rem 0}
+.cta{background:#f0f7ff;border:1px solid #cfe3ff;border-radius:8px;padding:1rem;margin:2rem 0}
+nav{font-size:.9rem;color:#6e6e73;margin-bottom:1rem}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<nav><a href="./">样例库首页</a> · <a href="limitup-db.html">涨停数据集</a> · <a href="st-history.html">历史ST怎么查</a> · <a href="guide-limitup-caliber.html">口径红线</a></nav>
+
+<h1>首板成交额越小，第二天越容易再涨停？</h1>
+<p>「小盘票容易连板、大盘票涨停就是一日游」这句话在打板圈流传很广。我们把它拆成可验证的问法：
+<b>只看首板样本，按当日成交额分层，次日再涨停率差多少？</b></p>
+
+<div class="ok"><b>结论：方向成立，但差距被夸大了。</b>首板当日成交额小于 1 亿的 7,810 个样本，次日再涨停率 <b>25.5%</b>；
+大于 10 亿的 9,629 个样本只有 <b>14.7%</b>——是后者的 1.7 倍。
+换句话说「小票更容易连板」是真的；但即使是最优那一层，<b>四次里有三次第二天不会涨停</b>。</div>
+
+<h2>一、首板按当日成交额分层</h2>
+<p>口径：2023-01-03 → 2026-11-27，只取<b>连板数 = 1</b>（首板）且有次日数据的样本，共 <b>49,035</b> 条。未扣交易成本。</p>
+<table>
+<tr><th>首板当日成交额</th><th>样本</th><th>次日再涨停率</th><th>次日开盘溢价(均值)</th><th>次日收盘(均值)</th><th>次日收涨概率</th></tr>
+<tr><td>小于 1 亿</td><td class="n">7,810</td><td class="n">25.5%</td><td class="n">2.98%</td><td class="n">2.52%</td><td class="n">65.3%</td></tr><tr><td>1 – 3 亿</td><td class="n">14,559</td><td class="n">18.5%</td><td class="n">2.26%</td><td class="n">1.85%</td><td class="n">56.7%</td></tr><tr><td>3 – 10 亿</td><td class="n">17,037</td><td class="n">15.8%</td><td class="n">1.64%</td><td class="n">1.54%</td><td class="n">55.2%</td></tr><tr><td>大于 10 亿</td><td class="n">9,629</td><td class="n">14.7%</td><td class="n">1.51%</td><td class="n">1.53%</td><td class="n">57.2%</td></tr>
+</table>
+
+<h2>二、为什么成交额和「能不能连板」相关</h2>
+<ol>
+<li><b>筹码结构</b>：成交额小 ⇒ 换手所需的资金量小 ⇒ 少数资金就能推动次日封板；大盘股封板需要几亿承接，接力资金不够就开板。</li>
+<li><b>但也意味着容量极小</b>：成交额 1 亿以下的票，2,500 元的单子看似轻松，实际是「同价格档位的排队位置」决定能不能成交，不是资金量。回测里假设「次日开盘买入」在这类票上系统性偏乐观。</li>
+<li><b>反向的危险</b>：成交额小同时意味着流动性差，一旦次日不涨，出货同样困难——分布的左尾比均值难看得多，别只看「次日收盘均值」。</li>
+</ol>
+
+<h2>三、这条规律不能怎么用</h2>
+<div class="note">
+<b>不能</b>用它筛股票池：它是「已经涨停」的<b>条件分布</b>，全市场每天几千只票，绝大多数永远不会涨停。<br>
+<b>不能</b>直接算期望收益：25.5% 的再涨停率 × 涨停幅度，减掉 74.5% 情况下的回落和 0.44% 往返成本，才是净额——我们算过类似的组合，扣完成本后年度净额经常由正转负。<br>
+<b>能</b>用它做一件事：判断一个「打板策略」的回测是不是在骗你——如果它声称高胜率却主要成交在成交额 1 亿以下、且假设「次日开盘价买入」，那它多半把不可成交的样本当成了可成交的。
+</div>
+
+<h2>四、口径与边界</h2>
+<ul>
+<li>窗口 <b>2023-01-03 → 2026-11-27</b>；成交额取当日<b>未复权</b>成交金额。</li>
+<li>「次日」= 下一个交易日，跳空即按开盘价计；停牌样本已由 next_* 字段为空自然排除。</li>
+<li>ST 与普通股涨跌幅不同（2026-07-06 前主板 ST 为 5%），本文未单独剔除，属于混合口径，引用时请注明。</li>
+<li>这是历史统计，不是预测；不含任何个股推荐。</li>
+</ul>
+
+<div class="cta">
+<b>这些数字来自我们自建的涨停/连板库（2023-01-03 起，64,153 条涨停记录，逐条带连板数/成交额/换手/次日表现）。</b><br>
+免费样本（CSV，无注册、无留资）：<a href="https://github.com/dangnianqin/astock-sample-library/releases/download/pack-latest/astock-sample-free.zip">下载试读包</a>
+· 完整数据集说明：<a href="limitup-db.html">limitup-db.html</a><br>
+<span style="color:#6e6e73;font-size:.9rem">本文只陈述历史统计，不含任何个股推荐；过去分布不代表未来。</span>
+</div>
+</body>
+</html>

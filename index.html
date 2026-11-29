@@ -80,7 +80,7 @@ code{background:#f1f1ee;padding:1px 5px;border-radius:4px;font-size:13px}
 
 <a class="card" href="./guide-limitup-caliber.html">
   <div class="t">④ 口径指南：涨停/连板数据自己算为什么老是算错</div>
-  <div class="d">四条能复现的红线——未复权判涨停、ST 涨跌幅 2026-08 分段、连板 gaps-islands 算法与验收标准、次日字段以当日收盘为基准。
+  <div class="d">四条能复现的红线——未复权判涨停、ST 涨跌幅 2026-07-06 分段（实测最后一个 5% 封板日 07-03）、连板 gaps-islands 算法与验收标准、次日字段以当日收盘为基准。
   每条附错误写法与自查办法，可直接对照<a href="./sample/">免费样本</a>
 </div>
 </a>
@@ -88,6 +88,16 @@ code{background:#f1f1ee;padding:1px 5px;border-radius:4px;font-size:13px}
 <a class="card" href="./st-history.html">
   <h3>历史 ST 状态：单名单为什么两个方向都错（免费样本）</h3>
   <div>回测「剔除 ST」拿不到 point-in-time 名单：单快照既回填过头（312 只、0 只摘帽），也整段丢失（261 只 / 5,918 天）。给价格证据法的下界重建：902 段 / 414 只 / 9,527 个可证实 ST 日，20 只白马零误报，附 200 段免费 CSV。</div>
+</a>
+
+<a class="card" href="./limitup-ladder.html">
+  <h3>连板梯队：第几板的次日再涨停率最高？（2023-2026 全样本）</h3>
+  <div>63,714 条涨停按连板数分层：首板 17.9% → 8 板及以上 61.8%，但 8 板及以上全窗口只有 293 条。一字板次日再涨停 62.2%、开盘溢价 7.06%——恰恰是最买不进的那一类。附每年最高连板与分板块对照。</div>
+</a>
+
+<a class="card" href="./limitup-amount-strata.html">
+  <h3>首板成交额越小，越容易连板？（49,035 个首板实测）</h3>
+  <div>小于 1 亿的次日再涨停率 25.5%，大于 10 亿的 14.7%——方向成立但是后者的 1.7 倍，且最优层也是四次里三次不涨停。附「这条规律不能怎么用」三条。</div>
 </a>
 
 <a class="card" href="./caliber-check.html">

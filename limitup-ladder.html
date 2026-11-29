@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股连板梯队数据：几板的次日再涨停率最高？（2023-2026 实测）</title>
+<meta name="description" content="A股连板高度与次日表现实测：64,153 条涨停记录 2023-01-03→2026-11-27。首板次日再涨停率 17.9%，8 板及以上 61.8%；一字板 62.2% vs 换手板 19.8%。附分层表与口径边界。">
+<style>
+body{max-width:860px;margin:2rem auto;padding:0 1rem;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1c1c1e}
+h1{font-size:1.6rem;line-height:1.3}h2{margin-top:2.2rem;border-left:4px solid #0a84ff;padding-left:.6rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem}
+th,td{border:1px solid #d8d8dc;padding:.45rem .6rem;text-align:left}th{background:#f5f5f7}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+code{background:#f2f2f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.note{background:#fff8e6;border-left:4px solid #f5a623;padding:.7rem .9rem;margin:1rem 0}
+.ok{background:#f0fff4;border-left:4px solid #2f9e44;padding:.7rem .9rem;margin:1rem 0}
+.cta{background:#f0f7ff;border:1px solid #cfe3ff;border-radius:8px;padding:1rem;margin:2rem 0}
+nav{font-size:.9rem;color:#6e6e73;margin-bottom:1rem}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<nav><a href="./">样例库首页</a> · <a href="limitup-db.html">涨停数据集</a> · <a href="st-history.html">历史ST怎么查</a> · <a href="guide-limitup-caliber.html">口径红线</a></nav>
+
+<h1>连板梯队：第几板的次日再涨停率最高？</h1>
+<p>所有讲「打板」「接力」的内容都在说「板越高越强」，但很少有人把每一层的<b>样本量</b>和<b>次日表现</b>摆在一起看。
+下面这张表是我们自己的涨停库算出来的，每一行都是<b>该层全部历史样本</b>，不是挑出来的案例。</p>
+
+<div class="ok"><b>一句话结论：</b>次日再涨停率从首板 <b>17.9%</b> 单调升到 8 板 <b>61.8%</b>——
+<b>但可交易性反过来</b>：62.2% 的一字板次日再涨停率看着最高，恰恰也是最买不进的一类；
+而 8 板及以上全窗口只有 <b>293</b> 个样本（首板 49,035 个），统计上的「强」是幸存者的形状，不是可复制的策略。</div>
+
+<h2>一、按连板数分层：样本量、次日再涨停率、次日收益</h2>
+<p>口径：2023-01-03 → 2026-11-27，共 <b>64,153</b> 条涨停记录（63,714 条有次日数据）。
+「次日开盘溢价」= 次日开盘价 / 当日收盘价 − 1；「次日收盘」= 次日收盘价 / 当日收盘价 − 1；全部<b>未扣交易成本</b>。</p>
+<table>
+<tr><th>当日连板数</th><th>样本</th><th>占全部涨停</th><th>次日再涨停率</th><th>次日开盘溢价<br>(均值)</th><th>次日开盘溢价<br>(中位)</th><th>次日收盘<br>(均值)</th><th>次日收盘<br>(中位)</th><th>次日收涨概率</th></tr>
+<tr><td>1 板</td><td class="n">49,035</td><td class="n">77.0%</td><td class="n">17.9%</td><td class="n">2.01%</td><td class="n">1.23%</td><td class="n">1.79%</td><td class="n">1.14%</td><td class="n">57.7%</td></tr><tr><td>2 板</td><td class="n">8,762</td><td class="n">13.8%</td><td class="n">34.2%</td><td class="n">3.08%</td><td class="n">2.42%</td><td class="n">2.34%</td><td class="n">2.44%</td><td class="n">59.7%</td></tr><tr><td>3 板</td><td class="n">2,995</td><td class="n">4.7%</td><td class="n">47.0%</td><td class="n">3.79%</td><td class="n">4.36%</td><td class="n">3.03%</td><td class="n">4.99%</td><td class="n">64.8%</td></tr><tr><td>4 板</td><td class="n">1,404</td><td class="n">2.2%</td><td class="n">48.3%</td><td class="n">3.86%</td><td class="n">4.90%</td><td class="n">2.75%</td><td class="n">4.98%</td><td class="n">65.6%</td></tr><tr><td>5 板</td><td class="n">678</td><td class="n">1.1%</td><td class="n">52.2%</td><td class="n">3.69%</td><td class="n">4.93%</td><td class="n">2.78%</td><td class="n">5.04%</td><td class="n">64.0%</td></tr><tr><td>6 板</td><td class="n">353</td><td class="n">0.6%</td><td class="n">55.0%</td><td class="n">4.20%</td><td class="n">5.01%</td><td class="n">3.44%</td><td class="n">5.08%</td><td class="n">69.7%</td></tr><tr><td>7 板</td><td class="n">194</td><td class="n">0.3%</td><td class="n">57.7%</td><td class="n">4.42%</td><td class="n">5.01%</td><td class="n">3.06%</td><td class="n">5.01%</td><td class="n">67.5%</td></tr><tr><td>8 板及以上</td><td class="n">293</td><td class="n">0.5%</td><td class="n">61.8%</td><td class="n">4.68%</td><td class="n">5.03%</td><td class="n">3.84%</td><td class="n">5.05%</td><td class="n">72.0%</td></tr>
+</table>
+<div class="note"><b>怎么读这张表（也是它最容易骗人的地方）</b>：
+① 均值和中位数不是一回事：4 板次日收盘均值 2.75%、中位 4.98%——均值被<b>左尾</b>（次日大跌的那几只）拖低了。报价必须说清用哪个，否则同一批数据能得出两个结论；
+② 层数越高样本越少，8 板及以上只有 293 条，任何「高板策略胜率 60%」的说法都建立在这几百条上；
+③ 这里<b>没有扣成本</b>。1 万元账户单笔 2,500 元、5 元最低佣金的情况下，往返成本约 0.44%——把上面每一格的均值减掉 0.44 才是净额；
+④ 主表是<b>主板/创业板/科创板/北交所混合口径</b>（涨跌幅上限 10% / 20% / 20% / 30% 混在一起），跨板块比较请看第四节的对照表。</div>
+
+<h2>二、一字板 vs 换手板：最强的和最买不到的是同一类</h2>
+<table>
+<tr><th>类型</th><th>样本</th><th>次日再涨停率</th><th>次日开盘溢价(均值)</th><th>次日收盘(均值)</th><th>次日收涨概率</th></tr>
+<tr><td>换手板（盘中非一字，有换手）</td><td class="n">58,777</td><td class="n">19.8%</td><td class="n">1.94%</td><td class="n">1.66%</td><td class="n">56.9%</td></tr><tr><td>一字板（全天封在涨停价）</td><td class="n">4,937</td><td class="n">62.2%</td><td class="n">7.06%</td><td class="n">5.74%</td><td class="n">79.8%</td></tr>
+</table>
+<div class="note"><b>这是全文最该记住的一条：</b>一字板次日再涨停率 62.2%、次日开盘溢价 7.06%，
+但它全天封在涨停价 ⇒ <b>你根本买不进去</b>。把一字板的收益算进任何「打板策略」的回测，
+得到的是「假设你能在涨停价买入」的幻想收益。我们的经验判据：日线只能<b>否决</b>（全天封死=确定买不到），不能<b>放行</b>。</div>
+
+<h2>三、每年最高连板与高位股只数</h2>
+<table>
+<tr><th>年份</th><th>当年最高连板</th><th>触及 ≥5 板的只数</th><th>触及 ≥7 板的只数</th><th>涨停记录数</th></tr>
+<tr><td>2023</td><td class="n">14 板</td><td class="n">95</td><td class="n">29</td><td class="n">9,842</td></tr><tr><td>2024</td><td class="n">14 板</td><td class="n">227</td><td class="n">80</td><td class="n">19,397</td></tr><tr><td>2025</td><td class="n">22 板</td><td class="n">196</td><td class="n">57</td><td class="n">17,785</td></tr><tr><td>2026</td><td class="n">18 板</td><td class="n">110</td><td class="n">24</td><td class="n">17,129</td></tr>
+</table>
+<p>「每年都有人做到十几板」是真的，但它对应的是<b>个位数到几十只</b>股票——这是彩票结构的统计描述，不是方法。</p>
+
+<h2>四、分板块：主板与双创的次日表现差异</h2>
+<table>
+<tr><th>板块</th><th>涨停记录</th><th>次日收盘(均值)</th></tr>
+<tr><td>主板</td><td class="n">55,725</td><td class="n">1.83%</td></tr><tr><td>创业板</td><td class="n">5,822</td><td class="n">2.90%</td></tr><tr><td>科创板</td><td class="n">1,622</td><td class="n">2.76%</td></tr><tr><td>北交所</td><td class="n">545</td><td class="n">4.82%</td></tr>
+</table>
+<p>注意：四个板块的涨跌幅上限不同（10% / 20% / 20% / 30%），「涨停」的含义本身就不一样。
+本文主表是四板块混合口径（这也是行业里最常见的错误来源之一）；上表给出分板块对照——
+主板次日收盘均值 1.83% 明显低于创业板 2.90%、科创板 2.76%、北交所 4.82%，
+因为后者单日理论空间本来就是 20% / 30%，用「涨停后次日收益」跨板块比较是拿不同的尺子量。</p>
+
+<h2>五、口径与边界（引用前请读）</h2>
+<ul>
+<li>数据窗口 <b>2023-01-03 → 2026-11-27</b>；涨停判定 = 收盘价等于按<b>前收价 × (1+涨跌幅上限)</b> 用 <b>Decimal 半进位</b>算出的涨停价（float <code>round()</code> 会在一分钱上判错，实测 4,900 个前收价里涨停价错 64 个、跌停价错 174 个）。</li>
+<li>连板数用「完整交易日序列上的 row_number − 段内序号」计算，跨周末/停牌不会错位。</li>
+<li>只包含<b>已经涨停</b>的样本 ⇒ 这是一张「条件分布表」，不是策略回测；不能反推「买涨停股能赚钱」。</li>
+<li>ST 股涨跌幅 2026-07-06 起由 5% 改为 10%，跨该日比较需分段。</li>
+</ul>
+
+<div class="cta">
+<b>这些数字来自我们自建的涨停/连板库（2023-01-03 起，64,153 条涨停记录，逐条带连板数/成交额/换手/次日表现）。</b><br>
+免费样本（CSV，无注册、无留资）：<a href="https://github.com/dangnianqin/astock-sample-library/releases/download/pack-latest/astock-sample-free.zip">下载试读包</a>
+· 完整数据集说明：<a href="limitup-db.html">limitup-db.html</a><br>
+<span style="color:#6e6e73;font-size:.9rem">本文只陈述历史统计，不含任何个股推荐；过去分布不代表未来。</span>
+</div>
+</body>
+</html>
