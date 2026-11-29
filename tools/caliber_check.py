@@ -33,8 +33,8 @@ def limit_pct(code, name, date_str):
     d = date_str
     is_st = bool(name) and ("ST" in name.upper())
     if is_st:
-        # ST：2026-08-03 起 10%，此前 5%（最后一个 5% 封板日是 2026-07-31 星期五）
-        return Decimal("0.10") if d >= "20260803" else Decimal("0.05")
+        # ST：2026-07-06 起 10%，此前 5%（最后一个 5% 封板日是 2026-07-03）
+        return Decimal("0.10") if d >= "20260706" else Decimal("0.05")
     head3 = code[:3]
     if head3 in ("688", "689") or head3.startswith("30"):
         return Decimal("0.20")
@@ -114,8 +114,8 @@ def check(rows):
                     if move > limit_pct(r["code"], r["name"], r["date"]):
                         exdiv_jump.append((r, prev["close"]))
 
-            # ④ ST 跨 2026-08-03：该日前后限制不同，跨窗口回测必须按 asof 分段
-            if r["name"] and "ST" in r["name"].upper() and "20260803" <= r["date"] <= "20260831":
+            # ④ ST 跨 2026-07-06：该日前后限制不同，跨窗口回测必须按 asof 分段
+            if r["name"] and "ST" in r["name"].upper() and "20260706" <= r["date"] <= "20260831":
                 st_window.append(r)
 
             # ⑤ 银行家舍入：round() 会把 0.5 舍到偶数，交易所是四舍五入
@@ -134,7 +134,7 @@ def check(rows):
 
             # ⑦ ST 状态按「现名」回填：历史日期用了今天的名字 → 整段 5% 判定错
             #     （这正是我们自己在 v_kline_adj 上查出的缺陷：312 只全等于当前名含 ST 的股票，0 只摘帽）
-            if r["preclose"] > 0 and r["name"] and "ST" in r["name"].upper() and r["date"] < "20260803":
+            if r["preclose"] > 0 and r["name"] and "ST" in r["name"].upper() and r["date"] < "20260706":
                 move = abs(r["close"] / r["preclose"] - Decimal(1))
                 lp5 = limit_price(r["preclose"], Decimal("0.05"))
                 lp10 = limit_price(r["preclose"], Decimal("0.10"))
@@ -175,8 +175,8 @@ def check(rows):
         ("③除权跳变（preclose≠前一日收盘）", [x[0] for x in exdiv_jump],
          "未复权口径下 preclose 应等于上一交易日 close；两者不等且跳变超过涨跌幅限制 = 除权除息日。"
          "此时判涨停必须用 preclose，不能用前一日 close 手算，否则会造出 -95% 的假跌/假涨。"),
-        ("④ST 跨 2026-08-03", st_window,
-         "ST 涨跌幅 2026-08-03 前 5%、之后 10%（最后一个 5% 封板日是 2026-07-31）。"
+        ("④ST 跨 2026-07-06", st_window,
+         "ST 涨跌幅 2026-07-06 前 5%、之后 10%（最后一个 5% 封板日是 2026-07-03）。"
          "跨这个日期的回测必须按日期分段取限制值，写死 5% 或 10% 都会错。"),
         ("⑤涨停价落在 .5 分级（round() 会差一分）", [x[0] for x in float_round],
          "涨停价必须用四舍五入（ROUND_HALF_UP）到分。Python 的 round()/Decimal 默认是银行家舍入，"
@@ -262,9 +262,9 @@ def selftest():
 
     # ④ ST 跨 2026-08：ST 票 2026-08-05，限制 10%
     d = [_mk("600004", "20260805", "5.5", "5.5", "5.5", "5.50", "5.00", 1000, "*ST某某")]
-    assert len(dict((n, h) for n, h, _ in check(d))["④ST 跨 2026-08-03"]) == 1
-    assert limit_pct("600004", "*ST某某", "20260731") == Decimal("0.05")
-    assert limit_pct("600004", "*ST某某", "20260803") == Decimal("0.10")
+    assert len(dict((n, h) for n, h, _ in check(d))["④ST 跨 2026-07-06"]) == 1
+    assert limit_pct("600004", "*ST某某", "20260703") == Decimal("0.05")
+    assert limit_pct("600004", "*ST某某", "20260706") == Decimal("0.10")
 
     # ⑤ 银行家舍入差：preclose 8.15 → 8.15*1.1=8.965 → 四舍五入 8.97，银行家 8.96（浮点会算出 8.96/7.33 这类错）
     assert limit_price("8.15", Decimal("0.10")) == Decimal("8.97")

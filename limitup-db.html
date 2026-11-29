@@ -28,7 +28,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 <div class="sub">每行 = 一只涨停股在一个交易日的完整画像，次日表现已算好。CSV，解压即用，不需要任何账号或接口。</div>
 
 <div class="kpi">
-  <div><b>99,191</b><span>条涨停记录</span></div>
+  <div><b>99,185</b><span>条涨停记录</span></div>
   <div><b>1425</b><span>个交易日</span></div>
   <div><b>5,398</b><span>只股票</span></div>
   <div><b>69.6</b><span>日均涨停家数</span></div>
@@ -56,7 +56,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 
 <h2>连板统计（真实输出）</h2>
 <table><tr><th>streak</th><th>n</th><th>avg_open_gap</th><th>med_open_gap</th><th>avg_close_ret</th><th>med_close_ret</th><th>p_next_limit</th><th>winrate_close</th><th>pct_one_word</th></tr>
-<tr><td>1</td><td>75802</td><td>0.0193</td><td>0.0125</td><td>0.0171</td><td>0.0108</td><td>0.1794</td><td>0.5747</td><td>0.0302</td></tr><tr><td>2</td><td>13574</td><td>0.0305</td><td>0.0254</td><td>0.0231</td><td>0.0235</td><td>0.347</td><td>0.6006</td><td>0.1714</td></tr><tr><td>3</td><td>4706</td><td>0.0365</td><td>0.0417</td><td>0.0289</td><td>0.0497</td><td>0.4709</td><td>0.6445</td><td>0.2854</td></tr><tr><td>4</td><td>2212</td><td>0.0383</td><td>0.0488</td><td>0.0286</td><td>0.05</td><td>0.4928</td><td>0.6542</td><td>0.3165</td></tr><tr><td>5</td><td>1090</td><td>0.0377</td><td>0.0492</td><td>0.0298</td><td>0.0505</td><td>0.5321</td><td>0.6596</td><td>0.3385</td></tr><tr><td>6</td><td>579</td><td>0.0418</td><td>0.0501</td><td>0.0368</td><td>0.0583</td><td>0.563</td><td>0.7047</td><td>0.3541</td></tr>
+<tr><td>1</td><td>75796</td><td>0.0193</td><td>0.0125</td><td>0.0171</td><td>0.0108</td><td>0.1794</td><td>0.5747</td><td>0.0303</td></tr><tr><td>2</td><td>13574</td><td>0.0305</td><td>0.0254</td><td>0.0231</td><td>0.0235</td><td>0.347</td><td>0.6006</td><td>0.1714</td></tr><tr><td>3</td><td>4706</td><td>0.0365</td><td>0.0417</td><td>0.0289</td><td>0.0497</td><td>0.4709</td><td>0.6445</td><td>0.2854</td></tr><tr><td>4</td><td>2212</td><td>0.0383</td><td>0.0488</td><td>0.0286</td><td>0.05</td><td>0.4928</td><td>0.6542</td><td>0.3165</td></tr><tr><td>5</td><td>1090</td><td>0.0377</td><td>0.0492</td><td>0.0298</td><td>0.0505</td><td>0.5321</td><td>0.6596</td><td>0.3385</td></tr><tr><td>6</td><td>579</td><td>0.0418</td><td>0.0501</td><td>0.0368</td><td>0.0583</td><td>0.563</td><td>0.7047</td><td>0.3541</td></tr>
 </table>
 <p style="color:#6b6b6b;font-size:13px">读法：<code>avg_close_ret</code> 是「当日收盘买入、次日收盘卖出」的平均收益（未扣成本）；<code>p_next_limit</code> 是次日继续涨停的比例。<b>这是历史统计，不是预测。</b></p>
 
@@ -68,7 +68,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 <h2>口径（重要）</h2>
 <ul>
 <li>涨停判定用<b>未复权价</b>：<code>close_raw &gt;= round(preclose*(1+limit_pct),2) - 0.001</code>。用复权价判会在除权日漏判。</li>
-<li>涨跌幅已按规则分段：主板 10%、创业板/科创板 20%、北交所 30%；<b>ST 在 2026-08-01 前 5%、之后 10%</b>；新股前 5 日不限涨跌幅（不在本表）。</li>
+<li>涨跌幅已按规则分段：主板 10%、创业板/科创板 20%、北交所 30%；<b>ST 在 2026-07-06 前 5%、之后 10%</b>；新股前 5 日不限涨跌幅（不在本表）。</li>
 <li>次日字段是<b>相对当日收盘价</b>。A 股 T+1，所以「当日收盘买、次日开盘卖」才是合法口径，<code>next_open_gap</code> 就是这笔的毛利（未扣手续费）。</li>
 <li>最后一个交易日的次日字段为空（还没发生），别当 0。</li>
 </ul>
