@@ -97,7 +97,7 @@ df[["next_open_gap","next_close_pct"]].describe()  # 次日开盘跳空 / 次日
   <table>
     <tr><th>列</th><th>含义</th></tr>
     <tr><td>code / date / board</td><td>6 位代码、交易日、板块（MAIN 主板 / GEM 创业板 / STAR 科创板 / BSE 北交所）</td></tr>
-    <tr><td>is_st</td><td>是否 ST（涨跌幅 2026-08 起 10%、此前 5%）</td></tr>
+    <tr><td>is_st</td><td>是否 ST（涨跌幅 2026-07-06 起 10%、此前 5%）</td></tr>
     <tr><td>close_raw / limit_price</td><td>未复权收盘价、当日涨停价（四舍五入到分，判断封板用这一对）</td></tr>
     <tr><td>amount / turnover</td><td>成交额(元)、换手率(%)</td></tr>
     <tr><td>is_one_word / streak</td><td>是否一字板、截至当日的连板高度（1=首板）</td></tr>

@@ -1,0 +1,60 @@
+name: 数据询价 / 定制需求
+description: 想拿全量涨停数据、要别的字段、或者要定制口径 —— 填这张表，我先给免费样例，对上了再谈钱。
+title: "[询价] "
+labels: ["inquiry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **先说三句实话**
+        1. 免费样例就在这个仓库里（`sample/` 和 Release 的 `astock-sample-free.zip`），先下、先对数，不用问我。
+        2. 我不荐股、不承诺任何收益、不预测涨跌；卖的是数据和口径，不是建议。
+        3. 全量数据是 2021-01-11 起 98,973 条涨停记录（1,425 个交易日 / 5,394 只含退市股），每交易日收盘后重建。
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 你要什么数据
+      description: 不用说客套话，直接写字段和用途。例如「要 2021 起全部涨停 + 连板高度 + 次日开盘溢价，用来回测首板接力」。
+      placeholder: 字段 / 时间范围 / 用途
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scale
+    attributes:
+      label: 规模
+      options:
+        - 单只股票（一只票的历史涨停）
+        - 一小批（10 只以内）
+        - 全量（2021 起全部）
+        - 持续更新（每交易日新增）
+        - 不确定，先聊聊
+    validations:
+      required: true
+
+  - type: textarea
+    id: caliber
+    attributes:
+      label: 口径疑问（可选）
+      description: 如果你在自己算涨停发现对不上，把「哪一天、哪只票、你的涨停价、我的涨停价」写出来，我可以逐行复算给你看。
+      placeholder: 例如 600410 2023-07-06，我算 5.06% 但你的库标记涨停
+    validations:
+      required: false
+
+  - type: input
+    id: contact
+    attributes:
+      label: 联系方式（可选）
+      description: 留微信/邮箱的话我会直接联系你；不留也行，就在这个 issue 里说。
+      placeholder: 微信号或邮箱
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: 确认
+      options:
+        - label: 我知道这是数据服务，不是投资建议，也不含任何收益承诺。
+          required: true

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A股涨停/连板数据自己算为什么老是算错：四条口径红线（附免费样本）</title>
-<meta name="description" content="涨停判定的未复权口径、ST 涨跌幅 2026-08 分段、连板跨周末的 gaps-islands 算法、次日字段以当日收盘为基准——四条最容易算错的地方，附可自查的免费样本数据和校验办法。">
+<meta name="description" content="涨停判定的未复权口径、ST 涨跌幅 2026-07-06 分段、连板跨周末的 gaps-islands 算法、次日字段以当日收盘为基准——四条最容易算错的地方，附可自查的免费样本数据和校验办法。">
 <style>
 :root{--ink:#1a1a1a;--mut:#6b6b6b;--line:#e5e5e5;--bg:#fafaf8;--hi:#0b6b3a}
 *{box-sizing:border-box}
@@ -40,7 +40,7 @@ pre{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;
 <p class="bad">常见错法：拿 <code>close / preclose - 1 &gt;= 0.095</code> 判涨停。0.095 这个阈值会把涨 9.6% 的票算成涨停，同时漏掉 <code>limit_pct=5%</code> 的票（老 ST）。</p>
 
 <h2>二、ST 的涨跌幅是<strong>分段</strong>的，不能一个值套到底</h2>
-<p>ST 股 2026-08 起是 10%，之前是 5%。跨这个日期做回测，必须按 <code>asof</code> 分段取 <code>limit_pct</code>，而不是用当前状态一把填满。</p>
+<p>ST 股 2026-07-06 起是 10%，之前是 5%。跨这个日期做回测，必须按 <code>asof</code> 分段取 <code>limit_pct</code>，而不是用当前状态一把填满。</p>
 <p>数据自证：把全部 ST 股的 <code>|涨跌幅|</code> 落在 4.8%~9.7% 区间的行捞出来，如果有一万多条，说明 5% 那段确实存在——这是我们当时反查出来的证据，不是文档抄来的。</p>
 
 <h2>三、连板数：<strong>跨周末不算断，但「第几板」不是数天数</strong></h2>
@@ -86,7 +86,7 @@ pre{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;
 <p>本表把 06-06 记为 <b>4 板</b>（跨停牌连续计数）。有些实现遇到「缺 K 线」就当断板，同一只票会算成 3 板 —— 差一个板，次日续板率、几板接力胜率全都会跟着歪。<b>买数据之前先问清对方用哪种口径</b>，这是最容易吵起来、也最容易验证的一处。这个 case 我们按通达信官方日线复算过并公开答复（<a href="https://github.com/waditu/tushare/issues/1784#issuecomment-7158501494">Tushare issue #1784</a>），答复里每一步的价格都能自己查。</p>
 
 <h2>边界，写在前面</h2>
-<p class="sub" style="font-size:14px">ST 标记取自本地简称表，<b>新戴帽 / 摘帽可能滞后 1–2 个交易日</b>（例：300290 行情简称已显示 ST，表内标记还没跟上）。2026-08 起主板 ST 也是 10%，滞后不影响涨停判定；但 2026-08 之前 ST 为 5%，历史段的 ST 涨停判定请以行情简称复核。</p>
+<p class="sub" style="font-size:14px">ST 标记取自本地简称表，<b>新戴帽 / 摘帽可能滞后 1–2 个交易日</b>（例：300290 行情简称已显示 ST，表内标记还没跟上）。2026-07-06 起主板 ST 也是 10%，滞后不影响涨停判定；但 2026-07-06 之前 ST 为 5%，历史段的 ST 涨停判定请以行情简称复核。</p>
 <ul>
 <li>数据来自公开行情整理，<strong>只做统计口径，不构成任何投资建议</strong>，也不承诺任何收益。</li>
 <li>涨停判定依赖交易所收盘价与昨收，遇到停牌复牌、除权除息日会有个别行需要人工复核，样本里已标注口径。</li>
