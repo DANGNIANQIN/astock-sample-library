@@ -83,22 +83,33 @@ def main():
     if not key:
         print("BAD 无 key，先 --init")
         return 2
-    key_url = SITE + f"{key}.txt"
+    # key 位置：先试主机根（github.io 这类共享主机，引擎只认根上的 key），
+    # 根上不可读才退回站点路径。2026-11-29 实测：根 404 时连续 4 天 4 次
+    # IndexNow 202-accepted 而 Bing 收录仍为 0，根上放好后才算真正可验。
+    root_key_url = f"https://{HOST}/{key}.txt"
+    path_key_url = SITE + f"{key}.txt"
+    key_url = root_key_url
     if "--verify" in args:
-        try:
-            with urllib.request.urlopen(key_url, timeout=20) as r:
-                body = r.read().decode().strip()
-                if r.status == 200 and body == key:
-                    print(f"OK key 文件公网可读且内容一致 {key_url}")
-                    return 0
-            print(f"BAD 内容不符 {key_url}")
-        except Exception as e:
-            print(f"BAD key 文件公网不可读 {key_url}: {e}")
+        for cand in (root_key_url, path_key_url):
+            try:
+                with urllib.request.urlopen(cand, timeout=20) as r:
+                    body = r.read().decode().strip()
+                    if r.status == 200 and body == key:
+                        note = "" if cand == root_key_url else "（警告：仅站点路径可读，主机根 404，引擎可能不认）"
+                        print(f"OK key 文件公网可读且内容一致 {cand}{note}")
+                        return 0
+            except Exception:
+                continue
+        print(f"BAD key 文件公网不可读 {root_key_url} / {path_key_url}")
         return 2
     urls = urls_from_sitemap(ROOT)
     if not urls:
         print("BAD sitemap 里没有 URL")
         return 2
+    # 主机根入口页（2026-11-29 新建）也要提交，否则根页只能等爬虫撞上来
+    root_page = f"https://{HOST}/"
+    if root_page not in urls:
+        urls = [root_page] + list(urls)
     status, body = post_json(ENDPOINT, build_payload(HOST, key, key_url, urls))
     print(f"POST {ENDPOINT} -> {status} {body!r} urls={len(urls)}")
     return 0 if status in (200, 202) else 2
