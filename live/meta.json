@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-11-29T09:13:34+08:00",
+ "updated_at": "2026-11-29T11:06:57+08:00",
  "last_trade_date": "2026-11-27",
  "rows": 99185,
- "prev_rows": 99191,
+ "prev_rows": null,
  "trading_days": 1425,
  "stocks": 5398,
  "latest": {
@@ -12,7 +12,7 @@
   "max_streak": 6,
   "st_count": null,
   "excl_st": null,
-  "caliber_note": "2026-08-03 起主板 ST 涨跌幅也是 10%，价格上无法识别 ST，本字段留空（不给假 0）"
+  "caliber_note": "2026-07-06 起主板 ST 涨跌幅也是 10%，价格上无法识别 ST，本字段留空（不给假 0）"
  },
  "preview": {
   "note": "公开页只放窗口预览；全量 2021 起（约 99185 行）在付费包里",
