@@ -1,1 +1,1 @@
-stamp-uri-responses-endless.trycloudflare.com
+flag-wma-implied-head.trycloudflare.com
