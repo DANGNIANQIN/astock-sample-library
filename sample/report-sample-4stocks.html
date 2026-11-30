@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>涨停数据体检报告 · 4 只票真实样例</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="" />
+
+<style>
+:root{color-scheme:light}
+body{font:16px/1.65 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;max-width:960px;margin:0 auto;padding:18px 14px 60px;color:#1a1a1a;background:#fff}
+h1{font-size:22px;margin:.2em 0 .4em}h2{font-size:18px;margin:1.4em 0 .5em;border-left:4px solid #2f6feb;padding-left:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;white-space:nowrap}
+th{background:#f5f7fa}tr:nth-child(even) td{background:#fafbfc}
+code{background:#f2f4f7;padding:1px 4px;border-radius:3px;font-size:13px}
+.note{background:#fff8e6;border:1px solid #f0d090;border-radius:6px;padding:10px 12px;margin:14px 0;font-size:14px}
+a{color:#2f6feb}blockquote{border-left:3px solid #ddd;margin:12px 0;padding:2px 12px;color:#555;font-size:14px}
+</style>
+</head>
+<body><div class="note">这是一份<b>真实数据跑出来的成品样例</b>（4 只票：华胜天成 / 襄阳轴承 / 证通电子 / 工业富联），
+跟拍下后你收到的东西<b>完全同格式</b>——报告正文 + 完整明细 CSV。<br>
+原样打包的 zip：<a href="report-sample-4stocks.zip">report-sample-4stocks.zip（14 KB）</a><br>
+不做买卖建议、不预测涨跌，只给可复算的口径与明细。</div>
+<header id="title-block-header">
+<h1 class="title">涨停数据体检报告 · 4 只票真实样例</h1>
+</header>
+<h1
+id="涨停数据体检报告按你的股票池">涨停数据体检报告（按你的股票池）</h1>
+<p>生成日期：2026-11-30　｜　覆盖窗口：2021-01-11 ~
+2026-11-27　｜　标的数：4</p>
+<h2 id="一这份报告的判定口径">一、这份报告的判定口径</h2>
+<ol type="1">
+<li><strong>涨停</strong>＝不复权收盘价<strong>恰好等于</strong>当日涨停价（前收
+× (1+上限)，按分四舍五入半进位），不是「涨幅接近
+10%」，也不留任何金额容差（容差在 2 元股上就是 1%，会把涨 5%
+的普通日算成封板）。一字板另记 <code>is_one_word</code>。</li>
+<li><strong>涨跌幅上限按交易所规则恒定</strong>：主板 10%（历史上 ST 为
+5%，2026-07-06 起 ST 亦为 10%）、创业板/科创板 20%、北交所
+30%。不按行情商字段，因为字段会错。</li>
+<li><strong>连板数</strong>在完整交易日序列上计算，跨停牌与跨周末不会错位。</li>
+<li><strong>次日表现</strong>只在次日确实有成交时给出；停牌/退市留空，不用前收盘价填空。</li>
+<li><strong>题材归因</strong>＝该票所属<strong>概念板块</strong>（<code>block_kind='概念'</code>）中，当日涨停率（该概念当日涨停家数
+÷ 成分数）最高的前 3
+个。指数成分、「风格」标签（如「昨日涨停」「久不分红」「融资融券」）<strong>一律不计入题材</strong>——它们是事后统计标签，不是题材。成分数恰为
+400 的概念可能被上游截断，已标注。</li>
+<li><strong>名称</strong>取自行情库（含 XD/XR/DR
+除权前缀，部分被上游截断至 4 字），仅作标识，不参与任何校验。</li>
+</ol>
+<h2 id="二概览">二、概览</h2>
+<table>
+<thead>
+<tr>
+<th>代码</th>
+<th>名称</th>
+<th>区间涨停次数</th>
+<th>最高连板</th>
+<th>一字板</th>
+<th>首板次数</th>
+<th>最近一次涨停</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>600410</td>
+<td>XD华胜天</td>
+<td>61</td>
+<td>8</td>
+<td>3</td>
+<td>44</td>
+<td>2026-11-27</td>
+</tr>
+<tr>
+<td>000678</td>
+<td>襄阳轴承</td>
+<td>72</td>
+<td>7</td>
+<td>5</td>
+<td>47</td>
+<td>2026-11-26</td>
+</tr>
+<tr>
+<td>002197</td>
+<td>证通电子</td>
+<td>70</td>
+<td>5</td>
+<td>10</td>
+<td>48</td>
+<td>2026-11-27</td>
+</tr>
+<tr>
+<td>601138</td>
+<td>工业富联</td>
+<td>29</td>
+<td>2</td>
+<td>0</td>
+<td>27</td>
+<td>2026-08-05</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三逐票明细">三、逐票明细</h2>
+<h3 id="600410-xd华胜天">600410 XD华胜天</h3>
+<p>最近 10 次涨停（共 61 次，完整名单随报告附 CSV）：</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>板</th>
+<th>连板</th>
+<th>一字</th>
+<th>涨幅上限来源</th>
+<th>成交额(亿)</th>
+<th>换手%</th>
+<th>次日开盘</th>
+<th>次日最高</th>
+<th>次日收盘</th>
+<th>次日再涨停</th>
+<th>主归因题材</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-02-13</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>55.37</td>
+<td>20.86</td>
+<td>+5.65%</td>
+<td>+6.46%</td>
+<td>-3.17%</td>
+<td>否</td>
+<td>元宇宙(4/172)、时空数据(1/43)、百度概念(4/198)</td>
+</tr>
+<tr>
+<td>2026-02-26</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>69.78</td>
+<td>24.78</td>
+<td>+0.00%</td>
+<td>+10.01%</td>
+<td>+6.12%</td>
+<td>否</td>
+<td>数据中心(9/239)、东数西算(6/185)、信息安全(5/193)</td>
+</tr>
+<tr>
+<td>2026-07-10</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>18.40</td>
+<td>10.30</td>
+<td>+0.18%</td>
+<td>+2.23%</td>
+<td>-5.13%</td>
+<td>否</td>
+<td>时空数据(2/43)、信息安全(6/193)、数据中心(7/239)</td>
+</tr>
+<tr>
+<td>2026-08-04</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>7.91</td>
+<td>4.73</td>
+<td>+1.47%</td>
+<td>+4.35%</td>
+<td>+3.39%</td>
+<td>否</td>
+<td>算力租赁(10/128)、无线耳机(7/91)、东数西算(14/185)</td>
+</tr>
+<tr>
+<td>2026-09-01</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>20.11</td>
+<td>12.43</td>
+<td>-4.01%</td>
+<td>-0.07%</td>
+<td>-3.55%</td>
+<td>否</td>
+<td>抖音概念(11/144)、冷链物流(9/139)、区块链(8/243)</td>
+</tr>
+<tr>
+<td>2026-09-11</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>21.41</td>
+<td>12.86</td>
+<td>+1.75%</td>
+<td>+3.70%</td>
+<td>+1.36%</td>
+<td>否</td>
+<td>时空数据(1/43)、芯片(8/400/截断)、元宇宙(3/172)</td>
+</tr>
+<tr>
+<td>2026-11-13</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>25.10</td>
+<td>16.32</td>
+<td>-0.91%</td>
+<td>+7.13%</td>
+<td>-2.80%</td>
+<td>否</td>
+<td>算力租赁(4/128)、智慧政务(4/169)、阿里概念(4/170)</td>
+</tr>
+<tr>
+<td>2026-11-17</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>14.03</td>
+<td>8.47</td>
+<td>+4.58%</td>
+<td>+10.01%</td>
+<td>+10.01%</td>
+<td>是</td>
+<td>时空数据(2/43)、无线耳机(3/91)、冷链物流(4/139)</td>
+</tr>
+<tr>
+<td>2026-11-18</td>
+<td>主板</td>
+<td>2</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>34.12</td>
+<td>19.03</td>
+<td>+4.52%</td>
+<td>+9.39%</td>
+<td>-0.71%</td>
+<td>否</td>
+<td>算力租赁(16/128)、东数西算(16/185)、时空数据(3/43)</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>55.56</td>
+<td>24.92</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>东数西算(51/185)、算力租赁(34/128)、芯片(105/400/截断)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>「次日最高/收盘」是<strong>涨停日之后那一天</strong>已实现的涨跌幅参考值，不是预测。涨停价买不进、跌停价卖不出，历史收益不能直接当可交易收益。</p>
+</blockquote>
+<h3 id="000678-襄阳轴承">000678 襄阳轴承</h3>
+<p>最近 10 次涨停（共 72 次，完整名单随报告附 CSV）：</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>板</th>
+<th>连板</th>
+<th>一字</th>
+<th>涨幅上限来源</th>
+<th>成交额(亿)</th>
+<th>换手%</th>
+<th>次日开盘</th>
+<th>次日最高</th>
+<th>次日收盘</th>
+<th>次日再涨停</th>
+<th>主归因题材</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-10-23</td>
+<td>主板</td>
+<td>2</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>15.90</td>
+<td>27.27</td>
+<td>+7.26%</td>
+<td>+9.98%</td>
+<td>+9.98%</td>
+<td>是</td>
+<td>减速器(2/96)</td>
+</tr>
+<tr>
+<td>2026-10-26</td>
+<td>主板</td>
+<td>3</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>12.75</td>
+<td>19.28</td>
+<td>+4.74%</td>
+<td>+10.03%</td>
+<td>+10.03%</td>
+<td>是</td>
+<td>减速器(2/96)</td>
+</tr>
+<tr>
+<td>2026-10-27</td>
+<td>主板</td>
+<td>4</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>14.92</td>
+<td>20.57</td>
+<td>+5.93%</td>
+<td>+9.99%</td>
+<td>+9.99%</td>
+<td>是</td>
+<td>减速器(3/96)</td>
+</tr>
+<tr>
+<td>2026-10-28</td>
+<td>主板</td>
+<td>5</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>8.26</td>
+<td>10.38</td>
+<td>+9.99%</td>
+<td>+9.99%</td>
+<td>+6.47%</td>
+<td>否</td>
+<td>减速器(7/96)</td>
+</tr>
+<tr>
+<td>2026-11-02</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>28.96</td>
+<td>33.23</td>
+<td>+0.10%</td>
+<td>+2.77%</td>
+<td>+1.86%</td>
+<td>否</td>
+<td>减速器(2/96)</td>
+</tr>
+<tr>
+<td>2026-11-10</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>13.03</td>
+<td>15.35</td>
+<td>+7.84%</td>
+<td>+10.02%</td>
+<td>+10.02%</td>
+<td>是</td>
+<td>减速器(4/96)</td>
+</tr>
+<tr>
+<td>2026-11-11</td>
+<td>主板</td>
+<td>2</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>34.51</td>
+<td>37.39</td>
+<td>+6.61%</td>
+<td>+10.00%</td>
+<td>+3.54%</td>
+<td>否</td>
+<td>减速器(8/96)</td>
+</tr>
+<tr>
+<td>2026-11-19</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>24.49</td>
+<td>32.73</td>
+<td>+0.84%</td>
+<td>+8.12%</td>
+<td>+1.43%</td>
+<td>否</td>
+<td>减速器(1/96)</td>
+</tr>
+<tr>
+<td>2026-11-23</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>24.48</td>
+<td>29.94</td>
+<td>-0.54%</td>
+<td>+8.62%</td>
+<td>+4.82%</td>
+<td>否</td>
+<td>减速器(12/96)</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>24.67</td>
+<td>26.40</td>
+<td>+4.74%</td>
+<td>+6.15%</td>
+<td>-6.06%</td>
+<td>否</td>
+<td>减速器(2/96)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>「次日最高/收盘」是<strong>涨停日之后那一天</strong>已实现的涨跌幅参考值，不是预测。涨停价买不进、跌停价卖不出，历史收益不能直接当可交易收益。</p>
+</blockquote>
+<h3 id="002197-证通电子">002197 证通电子</h3>
+<p>最近 10 次涨停（共 70 次，完整名单随报告附 CSV）：</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>板</th>
+<th>连板</th>
+<th>一字</th>
+<th>涨幅上限来源</th>
+<th>成交额(亿)</th>
+<th>换手%</th>
+<th>次日开盘</th>
+<th>次日最高</th>
+<th>次日收盘</th>
+<th>次日再涨停</th>
+<th>主归因题材</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-12-25</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>5.85</td>
+<td>10.20</td>
+<td>-2.70%</td>
+<td>+0.63%</td>
+<td>-5.41%</td>
+<td>否</td>
+<td>数字水印(2/29)、ST板块(6/126)、垃圾分类(3/99)</td>
+</tr>
+<tr>
+<td>2026-01-06</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>5.20</td>
+<td>9.04</td>
+<td>-1.19%</td>
+<td>+0.83%</td>
+<td>-4.13%</td>
+<td>否</td>
+<td>ST板块(9/126)、数字水印(2/29)、百度概念(9/198)</td>
+</tr>
+<tr>
+<td>2026-07-21</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>4.13</td>
+<td>12.53</td>
+<td>+8.36%</td>
+<td>+9.94%</td>
+<td>+9.94%</td>
+<td>是</td>
+<td>数字货币(5/77)、算力租赁(6/128)、数字水印(1/29)</td>
+</tr>
+<tr>
+<td>2026-07-22</td>
+<td>主板</td>
+<td>2</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>1.35</td>
+<td>3.66</td>
+<td>+0.43%</td>
+<td>+10.04%</td>
+<td>+10.04%</td>
+<td>是</td>
+<td>算力租赁(5/128)、数字水印(1/29)、东数西算(5/185)</td>
+</tr>
+<tr>
+<td>2026-07-23</td>
+<td>主板</td>
+<td>3</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>8.17</td>
+<td>20.37</td>
+<td>-6.65%</td>
+<td>-3.91%</td>
+<td>-10.04%</td>
+<td>否</td>
+<td>数字水印(2/29)、充电桩(21/308)、垃圾分类(6/99)</td>
+</tr>
+<tr>
+<td>2026-07-31</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>5.25</td>
+<td>14.95</td>
+<td>+4.32%</td>
+<td>+6.40%</td>
+<td>+2.38%</td>
+<td>否</td>
+<td>NFT概念(8/64)、ChatGPT(15/127)、抖音概念(15/144)</td>
+</tr>
+<tr>
+<td>2026-11-18</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>2.29</td>
+<td>7.19</td>
+<td>+6.71%</td>
+<td>+9.98%</td>
+<td>+0.65%</td>
+<td>否</td>
+<td>算力租赁(16/128)、东数西算(16/185)、数据中心(16/239)</td>
+</tr>
+<tr>
+<td>2026-11-25</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>2.50</td>
+<td>7.63</td>
+<td>+9.98%</td>
+<td>+9.98%</td>
+<td>+9.98%</td>
+<td>是</td>
+<td>数字水印(1/29)、NFT概念(2/64)、乡村振兴(8/328)</td>
+</tr>
+<tr>
+<td>2026-11-26</td>
+<td>主板</td>
+<td>2</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>5.70</td>
+<td>15.48</td>
+<td>+10.07%</td>
+<td>+10.07%</td>
+<td>+10.07%</td>
+<td>是</td>
+<td>数字水印(2/29)、算力租赁(5/128)、智慧政务(6/169)</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>主板</td>
+<td>3</td>
+<td>是</td>
+<td>主板 10%上限</td>
+<td>0.97</td>
+<td>2.33</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>东数西算(51/185)、算力租赁(34/128)、数字货币(19/77)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>「次日最高/收盘」是<strong>涨停日之后那一天</strong>已实现的涨跌幅参考值，不是预测。涨停价买不进、跌停价卖不出，历史收益不能直接当可交易收益。</p>
+</blockquote>
+<h3 id="601138-工业富联">601138 工业富联</h3>
+<p>最近 10 次涨停（共 29 次，完整名单随报告附 CSV）：</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>板</th>
+<th>连板</th>
+<th>一字</th>
+<th>涨幅上限来源</th>
+<th>成交额(亿)</th>
+<th>换手%</th>
+<th>次日开盘</th>
+<th>次日最高</th>
+<th>次日收盘</th>
+<th>次日再涨停</th>
+<th>主归因题材</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-04-10</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>45.27</td>
+<td>1.28</td>
+<td>-1.73%</td>
+<td>+0.72%</td>
+<td>-0.89%</td>
+<td>否</td>
+<td>英伟达(8/70)、苹果概念(7/134)、创投概念(16/361)</td>
+</tr>
+<tr>
+<td>2025-07-03</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>78.12</td>
+<td>1.72</td>
+<td>+0.13%</td>
+<td>+4.60%</td>
+<td>+2.28%</td>
+<td>否</td>
+<td>苹果概念(5/134)、消费电子(9/344)、5G概念(9/390)</td>
+</tr>
+<tr>
+<td>2025-07-08</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>74.83</td>
+<td>1.46</td>
+<td>+2.35%</td>
+<td>+2.81%</td>
+<td>+0.83%</td>
+<td>否</td>
+<td>苹果概念(7/134)、英伟达(3/70)、消费电子(12/344)</td>
+</tr>
+<tr>
+<td>2025-08-13</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>100.24</td>
+<td>1.22</td>
+<td>+0.64%</td>
+<td>+4.81%</td>
+<td>-1.05%</td>
+<td>否</td>
+<td>英伟达(5/70)、液冷服务(4/69)、苹果概念(7/134)</td>
+</tr>
+<tr>
+<td>2025-08-19</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>127.34</td>
+<td>1.38</td>
+<td>-4.93%</td>
+<td>+0.10%</td>
+<td>-2.04%</td>
+<td>否</td>
+<td>工业互联(14/274)、算力租赁(6/128)、液冷服务(3/69)</td>
+</tr>
+<tr>
+<td>2025-08-29</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>173.72</td>
+<td>1.73</td>
+<td>+0.30%</td>
+<td>+5.81%</td>
+<td>+3.33%</td>
+<td>否</td>
+<td>创投概念(9/361)、算力租赁(3/128)、苹果概念(3/134)</td>
+</tr>
+<tr>
+<td>2025-09-10</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>183.10</td>
+<td>1.74</td>
+<td>+3.97%</td>
+<td>+10.01%</td>
+<td>+10.01%</td>
+<td>是</td>
+<td>英伟达(3/70)、苹果概念(5/134)、5G概念(12/390)</td>
+</tr>
+<tr>
+<td>2025-09-11</td>
+<td>主板</td>
+<td>2</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>155.28</td>
+<td>1.37</td>
+<td>-0.27%</td>
+<td>+6.88%</td>
+<td>+4.84%</td>
+<td>否</td>
+<td>液冷服务(6/69)、苹果概念(10/134)、5G概念(28/390)</td>
+</tr>
+<tr>
+<td>2026-05-13</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>10%涨停价证据</td>
+<td>280.51</td>
+<td>2.05</td>
+<td>+4.46%</td>
+<td>+4.46%</td>
+<td>-3.16%</td>
+<td>否</td>
+<td>英伟达(5/70)、算力租赁(9/128)、东数西算(13/185)</td>
+</tr>
+<tr>
+<td>2026-08-05</td>
+<td>主板</td>
+<td>1</td>
+<td>否</td>
+<td>主板 10%上限</td>
+<td>185.53</td>
+<td>1.45</td>
+<td>-0.56%</td>
+<td>+5.89%</td>
+<td>+3.56%</td>
+<td>否</td>
+<td>苹果概念(10/134)、英伟达(5/70)、消费电子(18/344)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>「次日最高/收盘」是<strong>涨停日之后那一天</strong>已实现的涨跌幅参考值，不是预测。涨停价买不进、跌停价卖不出，历史收益不能直接当可交易收益。</p>
+</blockquote>
+<h2
+id="四口径体检这份报告自己有没有错">四、口径体检（这份报告自己有没有错）</h2>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>结果</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每行收盘价恰好等于 Decimal 涨停价（偏高/偏低都拦）</td>
+<td>通过</td>
+<td>高于 0 / 低于 0 行（无行情 0）</td>
+</tr>
+<tr>
+<td>表内涨停价与 Decimal 重算一致</td>
+<td>通过</td>
+<td>0 行不符</td>
+</tr>
+<tr>
+<td>每行的上限来源都可解释</td>
+<td>通过</td>
+<td>未知来源 0 行</td>
+</tr>
+<tr>
+<td>连板数都 &gt;= 1</td>
+<td>通过</td>
+<td>—</td>
+</tr>
+<tr>
+<td>无同票同日重复行</td>
+<td>通过</td>
+<td>重复 0 行</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>价格证据边界</strong>：其中 <strong>1
+次</strong>涨停的上限只有价格证据（收盘价落在前收 × 1.05
+上），且该股在这段时间<strong>没有 ST 下界证据</strong>：600410
+2023-07-06。这类在价格上与「非 ST 票恰好涨
+5.00%」不可分，保守口径可自行剔除（本报告的连板数按保留口径计算）。</p>
+</blockquote>
+<h2 id="五不做什么">五、不做什么</h2>
+<ul>
+<li>不给买卖建议、不给目标价、不推荐标的。</li>
+<li>不预测涨跌，报告里所有数字都是<strong>已发生</strong>的事实。</li>
+<li>不承诺收益。历史涨停表现与未来收益没有必然关系。</li>
+</ul>
+<p>数据来源：交易所日线（不复权价）+
+板块成分；涨停判定与连板计算口径公开可复核：https://dangnianqin.github.io/astock-sample-library/caliber-check.html</p>
+</body>
+</html>
