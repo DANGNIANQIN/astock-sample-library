@@ -1,38 +1,34 @@
 {
  "generator": "build_review_table.py",
- "asof": "2026-11-27",
+ "asof": "2026-11-30",
  "days": [
-  "2026-11-25",
   "2026-11-26",
-  "2026-11-27"
+  "2026-11-27",
+  "2026-11-30"
  ],
  "per_day_rows": {
-  "2026-11-25": 58,
   "2026-11-26": 70,
-  "2026-11-27": 437
+  "2026-11-27": 437,
+  "2026-11-30": 232
  },
  "breadth_latest": {
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "listed": 5827,
-  "up": 5381,
-  "down": 182,
-  "limit_up": 437,
-  "limit_down": 1,
-  "amount_yi": 20172.8
+  "up": 4956,
+  "down": 527,
+  "limit_up": 232,
+  "limit_down": 0,
+  "amount_yi": 23470.7
  },
- "limit_up_table_count": 437,
+ "limit_up_table_count": 232,
  "files": {
   "review-table.html": {
-   "sha256": "a6ed249ec92e97b8e2896c32397253f92ed2969cc2b3beb9df2993d7670e5930",
-   "bytes": 2293
+   "sha256": "cc660919fb1612a995e1a5a8df15e01bdbbb984ba928d73691acdf8927cfa4dd",
+   "bytes": 2294
   },
   "review/breadth-20d.csv": {
-   "sha256": "a5594a29692e8bf982fafdfc9e401ad12900ce5ccca24687e8368dcb652debf9",
-   "bytes": 858
-  },
-  "review/zt-20261125.csv": {
-   "sha256": "b3209b24e2fe8455b33a5786d889e748fc5d8150f3d1955810a92bd24837969a",
-   "bytes": 2732
+   "sha256": "086b17cfd6a94d6a3598a889b38635c8dfa76bc257e07ad190e8bec1250ac705",
+   "bytes": 857
   },
   "review/zt-20261126.csv": {
    "sha256": "28bdee6e3a6e4ebc8b3f44230a268639e25f12c781ddae762173aa0aa9de7d23",
@@ -41,6 +37,10 @@
   "review/zt-20261127.csv": {
    "sha256": "7194cfc5e6521e17f2201343d7d5c19df2a8973666896d3d99a8281678c78725",
    "bytes": 20186
+  },
+  "review/zt-20261130.csv": {
+   "sha256": "6ea8abf33ee21e2a29a36289222fe85cb9a611a44fa4651ba799292bbd02aedf",
+   "bytes": 10765
   }
  }
 }
