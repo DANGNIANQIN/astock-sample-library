@@ -93,7 +93,7 @@ input[type=text]{width:140px}
 </ul>
 
 <h2>它从哪来</h2>
-<p>这套规则和那些数字来自我维护的一份 A 股涨停明细库（2021-01 起 98,973 条、逐行用 Decimal 半进位重算过涨停价，越界 0 条）。工具免费，同款数据可以先看免费样本：</p>
+<p>这套规则和那些数字来自我维护的一份 A 股涨停明细库（2021-01 起 <span data-m="mRows">—</span> 条、截至 <span data-m="mDate">2026-11-30</span>，逐行用 Decimal 半进位重算过涨停价，越界 0 条）。工具免费，同款数据可以先看免费样本：</p>
 <a class="cta" href="./sample/">先看免费 30 天全量样本</a>
 <a class="cta" href="./caliber-check.html">涨停口径体检器（自查你的数据）</a>
 <a class="cta" href="./limitup-db.html">这份涨停库到底有什么</a>
@@ -136,6 +136,7 @@ input[type=text]{width:140px}
   render();
 })();
 </script>
+<script src="./fresh.js" data-meta="live/meta.json"></script>
 </div>
 </body>
 </html>
