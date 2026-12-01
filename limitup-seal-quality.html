@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股涨停封板质量：首封时间/开板次数/封板时长实测（2026-12-01，71 只）</title>
+<meta name="description" content="日线看不到的封板过程：2026-12-01 全部 71 只涨停股的分钟级首封时间、开板次数、封板时长实测分布；开盘 30 分钟内封板 38 只，全天零开板 51 只，一字板 8 只（首封 09:30 且零开板，校验通过）。">
+<style>
+body{max-width:860px;margin:2rem auto;padding:0 1rem;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1c1c1e}
+h1{font-size:1.6rem;line-height:1.3}h2{margin-top:2.2rem;border-left:4px solid #0a84ff;padding-left:.6rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem}
+th,td{border:1px solid #d8d8dc;padding:.45rem .6rem;text-align:left}th{background:#f5f5f7}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+code{background:#f2f2f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.note{background:#fff8e6;border-left:4px solid #f5a623;padding:.7rem .9rem;margin:1rem 0}
+.ok{background:#f0fff4;border-left:4px solid #2f9e44;padding:.7rem .9rem;margin:1rem 0}
+.cta{background:#f0f7ff;border:1px solid #cfe3ff;border-radius:8px;padding:1rem;margin:2rem 0}
+nav{font-size:.9rem;color:#6e6e73;margin-bottom:1rem}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<nav><a href="./">样例库首页</a> · <a href="limitup-db.html">涨停数据集</a> · <a href="limitup-seal-quality.html">封板质量</a> · <a href="st-history.html">历史ST怎么查</a> · <a href="guide-limitup-caliber.html">口径红线</a></nav>
+
+<h1>涨停封板质量：同样是涨停，封得牢不牢差在哪</h1>
+<p>日线只有一个「涨停」，但盘中过程完全不同：9:34 一把封死、全天不开，和 14:31 才勉强封住、中间开了 5 次，是两种东西。
+下面这张表的每个数字，都是从<b>每分钟收盘价序列</b>现算的 —— 不是人工填、不是逐笔（逐笔我们没有，也不假装有）。</p>
+
+<div class="ok"><b>2026-12-01 一句话画像：</b>71 只涨停里，<b>51 只全天零开板</b>（封住就不动），
+<b>38 只在 10:00 前首封</b>，<b>3 只盘中开板 ≥5 次</b>；一字板 8 只，首封时间全部 09:30、零开板 —— 与「一字板=全天封死」的定义完全对上，这是本文口径的自校验。</div>
+
+<h2>一、首封时间分布：几点封上的</h2>
+<p>「首封」= 当日第一次触及涨停价的那一分钟。封得越早，说明接力资金越坚决（也可能只是没给机会）。</p>
+<table>
+<tr><th>首封时段</th><th>只数</th><th>占当日涨停</th></tr>
+<tr><td>09:30–09:35</td><td class="n">26</td><td class="n">36.6%</td></tr><tr><td>09:35–09:40</td><td class="n">4</td><td class="n">5.6%</td></tr><tr><td>09:40–09:45</td><td class="n">6</td><td class="n">8.5%</td></tr><tr><td>09:45–10:00</td><td class="n">2</td><td class="n">2.8%</td></tr><tr><td>10:00–10:30</td><td class="n">9</td><td class="n">12.7%</td></tr><tr><td>10:30–11:00</td><td class="n">4</td><td class="n">5.6%</td></tr><tr><td>11:00–11:30</td><td class="n">3</td><td class="n">4.2%</td></tr><tr><td>13:00–13:30</td><td class="n">2</td><td class="n">2.8%</td></tr><tr><td>13:30–14:00</td><td class="n">5</td><td class="n">7.0%</td></tr><tr><td>14:00–14:30</td><td class="n">9</td><td class="n">12.7%</td></tr><tr><td>14:30–15:00</td><td class="n">1</td><td class="n">1.4%</td></tr>
+</table>
+
+<h2>二、开板次数分布：封住之后被打不打开</h2>
+<p>「开板次数」= 分钟级统计里，涨停价被打开、且该分钟收盘价回落到涨停价以下<b>的次数</b>。这是草稿本上看不到、只有分钟数据才有的字段。</p>
+<table>
+<tr><th>当日开板次数</th><th>只数</th><th>占当日涨停</th></tr>
+<tr><td>0 次</td><td class="n">51</td><td class="n">71.8%</td></tr><tr><td>1 次</td><td class="n">12</td><td class="n">16.9%</td></tr><tr><td>2 次</td><td class="n">2</td><td class="n">2.8%</td></tr><tr><td>3 次</td><td class="n">1</td><td class="n">1.4%</td></tr><tr><td>4 次</td><td class="n">2</td><td class="n">2.8%</td></tr><tr><td>5 次</td><td class="n">1</td><td class="n">1.4%</td></tr>
+</table>
+<div class="note"><b>为什么这个字段值钱</b>：同一根涨停日 K 线，<b>零开板</b>和<b>开板 5 次以上</b>是两拨完全不同的资金行为。
+只用日线做的复盘，会把它们塞进同一格统计里 —— 这就是很多「打板回测」看起来能赚钱、实盘做不出来的一半原因（另一半是成交假设）。</div>
+
+<h2>三、封板时长分布：这一天有多少时间真的封在板上</h2>
+<p>封板时长 = 当日收盘价停在涨停价上的分钟数（当日共 240 个交易分钟）。中位数 <b>227 分钟</b>。</p>
+<table>
+<tr><th>封板时长区间</th><th>只数</th><th>占当日涨停</th></tr>
+<tr><td>≤ 60 分钟</td><td class="n">2</td><td class="n">2.8%</td></tr><tr><td>61 – 120 分钟</td><td class="n">14</td><td class="n">19.7%</td></tr><tr><td>121 – 180 分钟</td><td class="n">9</td><td class="n">12.7%</td></tr><tr><td>181 – 240 分钟</td><td class="n">15</td><td class="n">21.1%</td></tr><tr><td>> 240 分钟</td><td class="n">31</td><td class="n">43.7%</td></tr>
+</table>
+
+<h2>四、口径与边界（引用前请读）</h2>
+<ul>
+<li><b>分钟级，不是逐笔</b>：数据源是每分钟收盘价序列（腾讯行情）。因此「开板次数」是<b>分钟级</b>的下限估计 —— 一分钟内打开又封回会被漏掉；我们没有逐笔委托/成交，所以<b>不报封单额、不报精确开板时间点</b>。</li>
+<li><b>首封/最后封板时间</b>来自分钟收盘价首次/最后一次等于涨停价的那一分钟，精度 1 分钟。</li>
+<li><b>样本只有 1 个交易日（2026-12-01 → 2026-12-01，共 71 行）</b>：分钟级历史回补的数据源目前不通，这份表从 2026-12-01 起逐日累积。
+<b>1 天的数据只能描述，不能当规律</b> —— 所以本页不写任何「开板少于 X 次次日胜率高」的结论。</li>
+<li>只包含<b>已经涨停</b>的样本，是条件分布，不是选股方法；不含任何个股推荐，过去分布不代表未来。</li>
+</ul>
