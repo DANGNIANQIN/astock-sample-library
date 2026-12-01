@@ -18,6 +18,12 @@ SITE = os.path.dirname(HERE)
 ROOT = os.path.dirname(SITE)
 PACK = os.path.join(ROOT, "build_pack", "pack_summary.json")
 BASE = "https://dangnianqin.github.io/astock-sample-library"
+# 免费样本页里嵌了一段 schema.org Dataset（JSON-LD），Google Dataset Search 用它判新鲜度。
+# 它不在 OG:START/END 里，所以原来既不重写也无闸门 ⇒ dateModified/temporalCoverage 会永远停在
+# 第一次手写的日期（2026-11-25），与现库打架。这里把它纳入：日期一律取自 live/meta.json。
+META = os.path.join(SITE, "live", "meta.json")
+LD_START = "<!-- LD:START -->"
+LD_END = "<!-- LD:END -->"
 
 PAGES = {
     "index.html": dict(
@@ -71,6 +77,31 @@ def apply(html, new_block):
     return html[:s] + new_block + html[e:]
 
 
+def ld_dates():
+    """Dataset JSON-LD 需要跟随数据刷新的两个标量：dateModified=最后交易日，temporalCoverage=样本窗口。"""
+    with open(META, encoding="utf-8") as f:
+        m = json.load(f)
+    s = m["sample"]
+    return m["last_trade_date"], f'{s["first_date"]}/{s["last_date"]}'
+
+
+def ld_fix(html, write):
+    """重写/校验 <!-- LD:START -->…<!-- LD:END --> 内只随数据变的两个日期标量。
+    返回 (new_html, status)：status ∈ OK / FIXED / STALE / NO-LD。"""
+    if LD_START not in html or LD_END not in html:
+        return html, "NO-LD"
+    s = html.index(LD_START); e = html.index(LD_END) + len(LD_END)
+    seg = html[s:e]
+    dm, tc = ld_dates()
+    new = re.sub(r'("dateModified":\s*")[^"]*(")', lambda mo: mo.group(1) + dm + mo.group(2), seg)
+    new = re.sub(r'("temporalCoverage":\s*")[^"]*(")', lambda mo: mo.group(1) + tc + mo.group(2), new)
+    if new == seg:
+        return html, "OK"
+    if write:
+        return html[:s] + new + html[e:], "FIXED"
+    return html, "STALE"
+
+
 def run(write):
     st = pack_stats()
     bad = 0
@@ -79,17 +110,27 @@ def run(write):
         html = open(p, encoding="utf-8").read()
         want = block(cfg, st)
         cur = html[html.index(START):html.index(END) + len(END)]
-        if write:
-            if cur != want:
-                open(p, "w", encoding="utf-8").write(apply(html, want))
-                print(f"OK 重写 {rel}")
+        new_html = html
+        changed = False
+        if cur != want:
+            if write:
+                new_html = apply(html, want); changed = True
             else:
-                print(f"OK {rel} 已是现库数字，无需改")
-        else:
-            if cur != want:
                 print(f"BAD {rel} OG 块数字/内容与现库不一致，需重写"); bad += 1
-            else:
-                print(f"OK {rel} OG 块与现库一致")
+        elif not write:
+            print(f"OK {rel} OG 块与现库一致")
+        # Dataset JSON-LD（仅免费样本页）日期必须跟随数据
+        if rel == "sample/index.html":
+            new_html, status = ld_fix(new_html, write)
+            if status == "FIXED":
+                changed = True
+            elif status == "STALE":
+                print(f"BAD {rel} Dataset JSON-LD 日期与现库不一致（dateModified / temporalCoverage 需跟随数据）"); bad += 1
+            elif status == "OK":
+                print(f"OK {rel} Dataset JSON-LD 日期跟随现库")
+        if write and changed:
+            open(p, "w", encoding="utf-8").write(new_html)
+            print(f"OK 重写 {rel}")
     # 图片存在
     imgp = os.path.join(SITE, "og-cover.png")
     if not os.path.exists(imgp):
