@@ -70,6 +70,7 @@ th{color:var(--muted);font-weight:600}
   <span style="font-weight:600;color:#8a5a00;white-space:nowrap;">要全量数据？</span>
   <a href="https://www.goofish.com/item?id=1101776774916" rel="nofollow" style="flex:1 1 150px;text-align:center;padding:9px 12px;background:#ffc107;color:#3a2a00;font-weight:700;border-radius:8px;text-decoration:none;">¥9.9 买断 · 闲鱼拍下 →</a>
   <a href="https://www.goofish.com/item?id=1100855871116" rel="nofollow" style="flex:1 1 150px;text-align:center;padding:9px 12px;background:#fff;color:#8a5a00;border:1px solid #f0c674;font-weight:700;border-radius:8px;text-decoration:none;">¥15.9 每日更新 →</a>
+  <a href="https://www.goofish.com/item?id=1105908088826" rel="nofollow" style="flex:1 1 150px;text-align:center;padding:9px 12px;background:#fff;color:#8a5a00;border:1px solid #f0c674;font-weight:700;border-radius:8px;text-decoration:none;">¥19.9 炸板过程包 →</a>
 </div>
 
 <div class="card">
@@ -83,6 +84,15 @@ th{color:var(--muted);font-weight:600}
     <span>连板高度分布：n 板家数、次日续板率、一字板占比</span></a>
   <a class="file" href="fields.md">fields.md
     <span>字段含义、单位、口径红线（复权 / 涨跌幅 / 停牌处理）</span></a>
+</div>
+
+<div class="card">
+  <div style="font-weight:600;margin-bottom:6px">炸板 / 封板过程样本（¥19.9 包的免费部分）</div>
+  <div class="note" style="margin:-2px 0 8px">只统计「封住的涨停」会漏掉最容易套人的一类：盘中摸到涨停又没封住。这两份就是那条线的免费样本，口径与付费包一致。</div>
+  <a class="file" href="zhaban_sample_30d.zip">zhaban_sample_30d.zip
+    <span>最近 30 个交易日的全部「摸到涨停」记录（含事后炸板）× 24 列，含次日真实表现</span></a>
+  <a class="file" href="zhaban_intraday_sample_10d.zip">zhaban_intraday_sample_10d.zip
+    <span>最近 10 个交易日的 5 分钟过程明细（首次触板时刻 / 开板次数 / 在板分钟）</span></a>
 </div>
 
 <div class="card">
@@ -125,6 +135,7 @@ df[["next_open_gap","next_close_pct"]].describe()  # 次日开盘跳空 / 次日
     <li><b>先免费核对</b>：<a href="../sample/">30 日样本 + 字段说明</a>（不用注册、不用问人）</li>
     <li><b>¥9.90 一次买断</b>：6 年 CSV 约 9.8 万行快照，拍下自动发货 —— <a href="https://www.goofish.com/item?id=1101776774916" rel="nofollow">闲鱼商品页</a><span data-buyfix="1" style="display:block;margin:6px 0 0;font-size:12px;color:#666;line-height:1.6;">网页打不开？复制编号 <code>1101776774916</code> 到闲鱼 App 搜索框，或 <a href="fleamarket://item?id=1101776774916" rel="nofollow" style="color:#0b3d91;">在闲鱼 App 内打开</a>。</span></li>
     <li><b>¥15.90 每日自动更新</b>：每交易日收盘后重建、同名覆盖，不用再自己采 —— <a href="https://www.goofish.com/item?id=1100855871116" rel="nofollow">闲鱼商品页</a><span data-buyfix="1" style="display:block;margin:6px 0 0;font-size:12px;color:#666;line-height:1.6;">网页打不开？复制编号 <code>1100855871116</code> 到闲鱼 App 搜索框，或 <a href="fleamarket://item?id=1100855871116" rel="nofollow" style="color:#0b3d91;">在闲鱼 App 内打开</a>。</span></li>
+    <li><b>¥19.90 炸板 / 封板过程包</b>：漏在涨停名单外的那一类才最容易套人——14.8 万条「摸到涨停」记录（含没封住的）+ 5 分钟过程明细，先下上面的免费样本核对口径 —— <a href="https://www.goofish.com/item?id=1105908088826" rel="nofollow">闲鱼商品页</a><span data-buyfix="1" style="display:block;margin:6px 0 0;font-size:12px;color:#666;line-height:1.6;">网页打不开？复制编号 <code>1105908088826</code> 到闲鱼 App 搜索框，或 <a href="fleamarket://item?id=1105908088826" rel="nofollow" style="color:#0b3d91;">在闲鱼 App 内打开</a>。</span></li>
   </ul>
   <p style="margin:10px 0 0;font-size:13px;color:#555;">口径与数据源全部写在各商品描述里；不承诺收益，只交付数据。已购用户遇到口径疑问可直接在闲鱼私信。</p>
 </section>
