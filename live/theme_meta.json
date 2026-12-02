@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-01T18:00:43+08:00",
- "rows": 33523,
- "trading_days": 463,
+ "updated_at": "2026-12-02T18:00:36+08:00",
+ "rows": 33607,
+ "trading_days": 464,
  "first_date": "2025-01-02",
- "last_date": "2026-12-01",
- "theme_rows": 69859,
+ "last_date": "2026-12-02",
+ "theme_rows": 70043,
  "themes": 249
 }
