@@ -7,9 +7,9 @@ table{border-collapse:collapse;width:100%}h1{font-size:20px}</style>
 每个交易日收盘后按当日库重出，页头日期即数据截止日。</p>
 <h2>当日概览（2026-12-02）</h2><table>
 <tr><th>交易日</th><td>2026-12-02</td></tr>
-<tr><th>上市交易数 / 上涨 / 下跌</th><td>5793 / 3778 / 1588</td></tr>
-<tr><th>涨停 / 跌停</th><td>86 / 1</td></tr>
-<tr><th>成交额</th><td>18009.4 亿元</td></tr>
+<tr><th>上市交易数 / 上涨 / 下跌</th><td>5828 / 3802 / 1598</td></tr>
+<tr><th>涨停 / 跌停</th><td>87 / 1</td></tr>
+<tr><th>成交额</th><td>18348.7 亿元</td></tr>
 <tr><th>最高连板 / 一字板</th><td>6 板 / 5 只</td></tr>
 </table>
 <h2>下载（CSV，Excel 直接打开）</h2>
@@ -30,5 +30,5 @@ SELECT code, pct_chg, amount FROM v_kline_adj WHERE date='2026-12-02' ORDER BY a
 is_one_word=1 表示当日一字板（开盘即涨停且全天未打开）。</p>
 <p style="color:#888;font-size:13px">数据截至 2026-12-02 · 复算：
 <code>python3 build_review_table.py --asof 2026-12-02</code> ·
-当日涨停 86 只 · 明细 3 个交易日</p>
+当日涨停 87 只 · 明细 3 个交易日</p>
 <script defer src="hit.js"></script>
