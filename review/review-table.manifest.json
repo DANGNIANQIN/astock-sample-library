@@ -13,34 +13,34 @@
  },
  "breadth_latest": {
   "date": "2026-12-01",
-  "listed": 5793,
-  "up": 1526,
-  "down": 3877,
+  "listed": 5827,
+  "up": 1533,
+  "down": 3904,
   "limit_up": 71,
   "limit_down": 18,
-  "amount_yi": 18832.8
+  "amount_yi": 19174.8
  },
  "limit_up_table_count": 71,
  "files": {
   "review-table.html": {
-   "sha256": "76c865aafa3f7d00f4f82a55450b226fa5d4c0128480c59881ec13bd5a7c945e",
+   "sha256": "a37bcb198112947162aca8d83754892cbd648c6190e312242e614fdfda023486",
    "bytes": 2293
   },
   "review/breadth-20d.csv": {
-   "sha256": "6958fe3155a320aed2b2047795f533a164c06595e988577bdc32cb7a2ccf2833",
+   "sha256": "b7a91ee2d3cf11e4fd1d8450a9c407a845cb755a5d3398da17b2963acd50db7c",
    "bytes": 857
   },
   "review/zt-20261127.csv": {
-   "sha256": "7194cfc5e6521e17f2201343d7d5c19df2a8973666896d3d99a8281678c78725",
+   "sha256": "7efdbc4e0d5f11238e9859b8587330134933923bfbc5144244e203a5faceb05f",
    "bytes": 20186
   },
   "review/zt-20261130.csv": {
-   "sha256": "207cfba2fecc6dc7eb2e9e2bcdd6dfc9ade305f0ec7d2659b15b4eaf5d64e82f",
+   "sha256": "0ba871c6e21ce37be8f3b3a70ce46f232c2c8cd0e9f45e23265c6bb44608434b",
    "bytes": 10783
   },
   "review/zt-20261201.csv": {
-   "sha256": "59b3a207ad4c2599447bea7b22f00b4d2e8b5e0d38cc02463b49d4b78c0be0e3",
-   "bytes": 3317
+   "sha256": "5abdf63c2b35e601b7294666d6fb872fa6c04cf4b5d49121d79c972d954b2418",
+   "bytes": 3315
   }
  }
 }
