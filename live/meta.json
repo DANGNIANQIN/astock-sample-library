@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-02T16:03:20+08:00",
+ "updated_at": "2026-12-02T18:00:16+08:00",
  "last_trade_date": "2026-12-02",
  "rows": 99364,
- "prev_rows": 99278,
+ "prev_rows": null,
  "trading_days": 1428,
  "stocks": 5396,
  "latest": {
@@ -21,16 +21,16 @@
   "detail_covers_trading_days": 40,
   "senti_days": 120,
   "files": {
-   "涨停明细_近40交易日.csv": 327111,
-   "情绪日度_近120交易日.csv": 8564,
+   "涨停明细_近40交易日.csv": 328036,
+   "情绪日度_近120交易日.csv": 8599,
    "连板统计.csv": 1224
   }
  },
  "full": {
   "note": "本地导出，不上公网",
   "files": {
-   "涨停明细_2021-2026.csv": 10558871,
-   "情绪日度.csv": 101007,
+   "涨停明细_2021-2026.csv": 10559796,
+   "情绪日度.csv": 101079,
    "连板统计.csv": 1224
   }
  },
@@ -41,7 +41,7 @@
   "rows": 2460,
   "trading_days": 30,
   "files": {
-   "limitup_sample_30d.csv": 269044,
+   "limitup_sample_30d.csv": 269969,
    "sentiment_daily.csv": 30213,
    "streak_stats.csv": 1224
   }
