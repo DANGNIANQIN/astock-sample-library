@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok Shop 东南亚 单品测算 · 免费样本（含计算器）</title>
+<meta name="description" content="TikTok Shop 东南亚单品盈亏测算免费样本：一个真实算例 + 可自填参数的计算器（售价/汇率/采购/物流/佣金/交易费/达人/退货/SST），口径与付费附件 xlsx 完全一致。费率由你自己填，页面不提供平台官方费率。">
+<meta property="og:title" content="TikTok Shop 东南亚 单品测算 · 免费样本">
+<meta property="og:description" content="一个真实算例 + 自填参数计算器：净利、保本售价、要卖多少单。">
+<style>
+:root{--bg:#0f1216;--fg:#e6e8eb;--mut:#98a2ad;--acc:#4ea1ff;--warn:#ffb454;--line:#232a33;--ok:#5ad18b;--bad:#ff7b7b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:36px 20px 80px}
+h1{font-size:23px;margin:0 0 6px;line-height:1.4}
+h2{font-size:18px;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+p,li{color:#cfd6de}
+.mut{color:var(--mut);font-size:13.5px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+a{color:var(--acc)}
+.cta{display:inline-block;margin:10px 10px 0 0;padding:9px 16px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);text-decoration:none;font-size:14px}
+.form{background:#151a20;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+input{width:100%;background:#0d1014;border:1px solid var(--line);color:var(--fg);border-radius:7px;padding:8px 10px;font-size:15px;font-family:inherit}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.card{background:#0d1014;border:1px solid var(--line);border-radius:9px;padding:14px}
+.card .k{font-size:12.5px;color:var(--mut)}
+.card .v{font-size:23px;font-weight:700}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.note{margin-top:12px;font-size:13.5px;color:var(--mut)}
+pre{background:#151a20;border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;font-size:13px}
+@media(max-width:560px){.out{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>TikTok Shop 东南亚 单品测算 · 免费样本</h1>
+<p class="mut">这页是付费手册附件里那张测算表的<b>公开样本</b>：一个真实算例 + 一个可以自己填数的计算器。算的口径和附件 xlsx 一模一样（SST 含在售价里、退货按货值+物流计提），所以你在这儿算出的数和在 Excel 里算出的数应该一致。费率全由你自己填，页面不提供、也不代替平台后台的官方费率。</p>
+
+<h2>一、算例（马来站 RM39.9 单品，与附件 xlsx 同参数）</h2>
+<table>
+<tr><th>项</th><th>数值</th></tr>
+<tr><td>售价</td><td>RM39.90（≈ ¥65.14，按 1 CNY = 0.6125 MYR）</td></tr>
+<tr><td>到手（扣 SST 10%）</td><td>¥59.22</td></tr>
+<tr><td>平台佣金（免佣期）</td><td>¥0</td></tr>
+<tr><td>交易手续费 3.78%</td><td>¥2.46</td></tr>
+<tr><td>达人佣金 8%</td><td>¥5.21</td></tr>
+<tr><td>采购 ¥18 ＋ 物流 ¥9</td><td>¥27.00</td></tr>
+<tr><td>退货损失 8%×（采购+物流）</td><td>¥2.16</td></tr>
+<tr><td>单均净利</td><td><b>¥22.39／单（净利率 34.4%）</b></td></tr>
+<tr><td>免佣后（平台佣金 8%）</td><td>约 ¥17.2／单</td></tr>
+<tr><td>保本售价</td><td>RM22.6（免佣期）</td></tr>
+</table>
+<p class="mut">这张表的每个数都能在附件 xlsx 的「单品测算」页里逐格复算，不是这里手打的结论。</p>
+
+<h2>二、换成你自己的数：算一遍</h2>
+<form class="form" onsubmit="return false">
+  <div class="grid">
+    <div><label>售价（本地币，含税）</label><input id="p" type="number" step="0.01" value="39.9"></div>
+    <div><label>汇率：1 元 = ? 本地币</label><input id="fx" type="number" step="0.0001" value="0.6125"></div>
+    <div><label>采购成本（元/单）</label><input id="c" type="number" step="0.01" value="18"></div>
+    <div><label>头程+尾程物流（元/单）</label><input id="s" type="number" step="0.01" value="9"></div>
+    <div><label>平台佣金 %（免佣期填 0）</label><input id="f2" type="number" step="0.01" value="0"></div>
+    <div><label>交易手续费 %</label><input id="f1" type="number" step="0.01" value="3.78"></div>
+    <div><label>达人佣金 %</label><input id="f3" type="number" step="0.01" value="8"></div>
+    <div><label>退货率 %</label><input id="r" type="number" step="0.01" value="8"></div>
+    <div><label>税 %（SST/VAT，含在售价内）</label><input id="tax" type="number" step="0.01" value="10"></div>
+    <div><label>单均广告费（元）</label><input id="ad" type="number" step="0.01" value="0"></div>
+    <div><label>想赚多少（元）</label><input id="goal" type="number" step="1" value="1000"></div>
+  </div>
+  <div class="out">
+    <div class="card"><div class="k">单均净利</div><div class="v" id="v1">—</div></div>
+    <div class="card"><div class="k">净利率（对售价）</div><div class="v" id="v2">—</div></div>
+    <div class="card"><div class="k">保本售价（元 / 本地币）</div><div class="v" id="v3">—</div></div>
+    <div class="card"><div class="k">达成目标要卖</div><div class="v" id="v4">—</div></div>
+  </div>
+  <div class="note" id="note"></div>
+</form>
+
+<h2>三、公式就这几行，自己也能复核</h2>
+<pre>售价(元) = 售价(本地币) ÷ 汇率
+到手 = 售价(元) ÷ (1 + 税率)          ← 税含在标价里，先剥掉
+净利 = 到手 − 佣金 − 交易费 − 达人 − 物流 − 采购 − 退货率×(采购+物流) − 广告
+保本售价(元) = (采购 + 物流 + 退货率×(采购+物流) + 广告) ÷ (1/(1+税率) − 佣金率 − 交易费率 − 达人率)</pre>
+<p class="mut">注意两处容易算错：① 税是<b>含在售价里</b>的，不是额外加上去，所以是「除以 1+税率」，不是「乘以」；② 退货损失按<b>货值+物流</b>计提，不是按售价——退货时货款收不到，但你也没白送出去，亏的是运费和损耗。</p>
+
+<h2>四、付费版里有什么（这页不含）</h2>
+<table>
+<tr><th>文件</th><th>作用</th></tr>
+<tr><td><code>tiktok-sea-unit-economics.xlsx</code></td><td>单品测算 ／ 五国费率对照（含免税额度与物流时效）／ 30 天情景（不同日单量下的净利与周转金）／ 选品评分表（物流25%、毛利25%、内容性20%、退货15%、合规10%、竞争5%）</td></tr>
+<tr><td><code>TikTok-Shop-SEA-2026Q4-Playbook.pdf</code></td><td>完整手册：市场选择、费率、模型、品类、商品卡、内容、达人、履约、90 天节奏</td></tr>
+<tr><td><code>README.md</code></td><td>结论摘要与硬约束清单</td></tr>
+</table>
+<p class="mut">费率会随平台政策变；页面与附件里的数都是<b>测算时点的记录</b>，下单前请以后台实际扣费为准。本页不承诺任何收益，也不构成选品建议。</p>
+
+<p><a class="cta" href="https://www.goofish.com/item?id=1094485073412">要完整手册 →</a>
+<a class="cta" href="/astock-sample-library/">看其他免费样本 →</a></p>
+
+<p class="mut" style="margin-top:26px">由 Ninefold Studio 维护 · 样本页可随意转发</p>
+</div>
+
+<script>
+function n(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0}
+function calc(){
+  var p=n('p'),fx=n('fx'),c=n('c'),s=n('s'),f1=n('f1')/100,f2=n('f2')/100,f3=n('f3')/100;
+  var r=n('r')/100,tax=n('tax')/100,ad=n('ad'),goal=n('goal');
+  var rev = fx>0 ? p/fx : NaN;              // 售价(元)
+  var net_in = rev/(1+tax);                  // 到手（扣税）
+  var comm=f2*rev, fee=f1*rev, aff=f3*rev, ret=r*(c+s);
+  var net = net_in - comm - fee - aff - s - c - ret - ad;
+  var rate = rev>0 ? net/rev*100 : 0;
+  var denom = 1/(1+tax) - f2 - f1 - f3;
+  var be = denom>0 ? (c + s + r*(c+s) + ad)/denom : NaN;
+  var orders = net>0 ? Math.ceil(goal/net) : NaN;
+  function f(x,d){return isFinite(x)?x.toFixed(d==null?2:d):'—'}
+  var v1=document.getElementById('v1');
+  v1.textContent = isFinite(net) ? ('¥'+f(net)) : '—';
+  v1.className = 'v ' + (net>0?'ok':'bad');
+  document.getElementById('v2').textContent = f(rate,1)+'%';
+  document.getElementById('v3').textContent = isFinite(be) ? (f(be)+' / ' + f(fx>0?be*fx:NaN)) : '卖不到';
+  document.getElementById('v4').textContent = isFinite(orders) ? (orders+' 单') : '—';
+  var nt=[];
+  if(!(denom>0)) nt.push('佣金+交易费+达人+税已经吃掉全部售价，保本价不存在——这单怎么卖都亏。');
+  else if(net<=0) nt.push('当前参数下每单在亏钱：抬售价、降达人佣金、或者换低退货品类。');
+  document.getElementById('note').textContent = nt.join(' ');
+}
+document.querySelectorAll('input').forEach(function(el){el.addEventListener('input',calc)});
+calc();
+</script>
+</body>
+</html>
