@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股数据包 · 网页直接下单（电脑可用）</title>
+<meta name="description" content="电脑上闲鱼商品页只给 App、打不开是正常的。这里是不用装 App 的购买入口：留言下单当天回，扫码付款上线即可用；7 个数据包的价格、包内真实行数、免费样本一次看全。">
+<link rel="canonical" href="https://dangnianqin.github.io/astock-sample-library/buy.html">
+<style>
+:root{--ink:#1a1a1a;--mut:#6b6b6b;--line:#e5e5e5;--bg:#fafaf8;--hi:#0b6b3a;--blue:#1f6feb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:23px;line-height:1.35;margin:0 0 6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:22px}
+h2{font-size:17px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+p{margin:10px 0}
+a{color:var(--hi);text-decoration:none;border-bottom:1px solid rgba(11,107,58,.25)}
+.box{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 16px;margin:12px 0}
+.warn{border-left:3px solid #c98a00;background:#fffdf5;padding:10px 14px;margin:14px 0;font-size:14px}
+.note{border-left:3px solid var(--hi);background:#fff;padding:10px 14px;margin:16px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-block;padding:7px 12px;border-radius:7px;font-size:13.5px;border:1px solid var(--hi);color:var(--hi);background:#fff}
+.btn.pri{background:var(--hi);color:#fff;border-color:var(--hi)}
+.btn.alt{border-color:#c9c9c9;color:#555}
+small{color:var(--mut);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>网页直接下单（电脑 / 手机浏览器都能用）</h1>
+<div class="sub">闲鱼的商品页在电脑上只给 App、打不开是正常的 —— 所以另开这一个入口。先看包内真实行数，再决定买不买。</div>
+
+<div class="warn">
+<b>为什么要有这一页：</b>闲鱼网页版对桌面用户只返回一个空壳（无商品内容），付款也只能在 App 内完成。你从 GitHub 下载了免费样本、想在电脑上买全量版，此前没有任何一条路能走通。这里补上。
+</div>
+
+<h2>三条路，任选一条</h2>
+<div class="box">
+<p><b>① 留言下单（最省事，当天回）</b> —— 留下微信 / QQ / 邮箱任一个，我当天把收款方式和卡密发给你。适合不装闲鱼 App 的人。</p>
+<p><b>② 扫码付款</b> —— 微信/支付宝扫码付，付完填单号后 4 位，我核对后发卡密。收款码上线后即可用（现在若显示"收款码还没上传"，请走 ①）。</p>
+<p><b>③ 闲鱼 App 拍下</b> —— 手机装闲鱼 App，搜下面的宝贝编号，自动发货。</p>
+</div>
+
+<h2>7 个数据包 · 价格与宝贝编号</h2>
+<table>
+<thead><tr><th>商品</th><th>价格</th><th>下单</th></tr></thead>
+<tbody>
+<tr>
+<td><b>A股涨停连板数据包（全量 · 每日更新）</b><br><small>6 年逐日涨停明细，含连板高度、一字板、次日表现；每交易日收盘后重建</small></td>
+<td class="num">¥15.9</td>
+<td>
+<div class="btns">
+<a class="btn pri" href="https://hermes-pc.tailaa2297.ts.net:10000/order?p=lupack">留言下单</a>
+<a class="btn" href="https://hermes-pc.tailaa2297.ts.net:10000/pay?p=lupack">扫码付款</a>
+<a class="btn alt" href="https://hermes-pc.tailaa2297.ts.net:10000/?p=lupack">看包内实数 →</a>
+</div>
+<small>闲鱼编号 1100855871116</small>
+</td>
+</tr>
+<tr>
+<td><b>A股回测工具包 v2</b><br><small>随机基准脚本 + 涨停/封板筛选，拿回去直接跑</small></td>
+<td class="num">¥29.9</td>
+<td>
+<div class="btns">
+<a class="btn pri" href="https://hermes-pc.tailaa2297.ts.net:10000/order?p=toolkit">留言下单</a>
+<a class="btn" href="https://hermes-pc.tailaa2297.ts.net:10000/pay?p=toolkit">扫码付款</a>
+<a class="btn alt" href="https://hermes-pc.tailaa2297.ts.net:10000/?p=toolkit">看包内实数 →</a>
+</div>
+<small>闲鱼编号 1101625098352</small>
+</td>
+</tr>
+<tr>
+<td><b>炸板 · 封板数据包</b><br><small>2021 年起 14.8 万条「摸到涨停」记录（含没封住的）+ 5 分钟级封板过程 + 市场日度</small></td>
+<td class="num">¥19.9</td>
+<td>
+<div class="btns">
+<a class="btn pri" href="https://hermes-pc.tailaa2297.ts.net:10000/order?p=zhaban">留言下单</a>
+<a class="btn" href="https://hermes-pc.tailaa2297.ts.net:10000/pay?p=zhaban">扫码付款</a>
+<a class="btn alt" href="https://hermes-pc.tailaa2297.ts.net:10000/?p=zhaban">看包内实数 →</a>
+</div>
+<small>闲鱼编号 1105908088826</small>
+</td>
+</tr>
+<tr>
+<td><b>涨停封板时间明细</b><br><small>20,318 条 · 首次触板时刻 / 最后封板时刻 / 封板分钟数 / 炸板次数 / 次日表现</small></td>
+<td class="num">¥19.9</td>
+<td>
+<div class="btns">
+<a class="btn pri" href="https://hermes-pc.tailaa2297.ts.net:10000/order?p=sealtime">留言下单</a>
+<a class="btn" href="https://hermes-pc.tailaa2297.ts.net:10000/pay?p=sealtime">扫码付款</a>
+<a class="btn alt" href="https://hermes-pc.tailaa2297.ts.net:10000/?p=sealtime">看包内实数 →</a>
+</div>
+<small>闲鱼编号 1104077214399</small>
+</td>
+</tr>
+<tr>
+<td><b>涨停题材归因数据包</b><br><small>33,523 条涨停逐条归到题材 + 题材强度日度</small></td>
+<td class="num">¥9.9</td>
+<td>
+<div class="btns">
+<a class="btn pri" href="https://hermes-pc.tailaa2297.ts.net:10000/order?p=themepack">留言下单</a>
+<a class="btn" href="https://hermes-pc.tailaa2297.ts.net:10000/pay?p=themepack">扫码付款</a>
+<a class="btn alt" href="https://hermes-pc.tailaa2297.ts.net:10000/?p=themepack">看包内实数 →</a>
+</div>
+<small>闲鱼编号 1102439699093</small>
+</td>
+</tr>
+<tr>
+<td><b>炸板复盘数据（开板 · 回封）</b><br><small>只挑开过板的 9,259 条 + 183 行日汇总（每日炸板率 / 平均开板次数）</small></td>
+<td class="num">¥9.9</td>
+<td>
+<div class="btns">
+<a class="btn pri" href="https://hermes-pc.tailaa2297.ts.net:10000/order?p=zopen">留言下单</a>
+<a class="btn" href="https://hermes-pc.tailaa2297.ts.net:10000/pay?p=zopen">扫码付款</a>
+<a class="btn alt" href="https://hermes-pc.tailaa2297.ts.net:10000/?p=zopen">看包内实数 →</a>
+</div>
+<small>闲鱼编号 1105213937824</small>
+</td>
+</tr>
+<tr>
+<td><b>A股除权除息事件数据包</b><br><small>1990-2026 全量 66,141 行 + 近六年 28,668 行 + 个股事件统计</small></td>
+<td class="num">¥9.9</td>
+<td>
+<div class="btns">
+<a class="btn pri" href="https://hermes-pc.tailaa2297.ts.net:10000/order?p=evpack">留言下单</a>
+<a class="btn" href="https://hermes-pc.tailaa2297.ts.net:10000/pay?p=evpack">扫码付款</a>
+<a class="btn alt" href="https://hermes-pc.tailaa2297.ts.net:10000/?p=evpack">看包内实数 →</a>
+</div>
+<small>当日发卡密</small>
+</td>
+</tr>
+</tbody>
+</table>
+
+<h2>买之前先拿免费样本</h2>
+<div class="box">
+<p>免费试读包（30 日全量 CSV，不用注册、不用付款）：<br>
+<a href="https://github.com/DANGNIANQIN/astock-sample-library/releases">GitHub Release 下载 →</a></p>
+<p>网页版样板库（口径自检 / 涨停库 / 封板质量 / 回测打平门槛）：<br>
+<a href="./index.html">打开样板库 →</a></p>
+</div>
+
+<div class="note">
+<b>买卖规则写清楚：</b>先给样本再收钱；包内行数你下回去可以自己数，对不上直接退；同一份包不重复卖第二次；数据是历史事实的整理，<b>不荐股、不代下单、不承诺任何收益</b>。
+</div>
+
+<p><small>付款与发货：留言后当天内回（一般 2 小时内）；扫码付款需填付款金额与单号后 4 位，人工核对后发卡密。若长时间没回，直接用闲鱼 App 搜上面的编号拍下，走自动发货。</small></p>
+
+</div>
+</body>
+</html>
