@@ -17,6 +17,7 @@ import os
 import re
 import secrets
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -90,18 +91,28 @@ def main():
     path_key_url = SITE + f"{key}.txt"
     key_url = root_key_url
     if "--verify" in args:
+        # 三个状态要分开：内容对（0）/ 服务器应答了但内容不对（2）/ 本机根本没连上（3）。
+        # 2026-12-03 实测：同一分钟两条 key URL 都 EOF，30 秒后 curl 双 200 —— 那是出口抖动，
+        # 判 BAD 只会让人去重建 key（做白工），真过期反而混在里面。
+        answered = False
         for cand in (root_key_url, path_key_url):
             try:
                 with urllib.request.urlopen(cand, timeout=20) as r:
+                    answered = True
                     body = r.read().decode().strip()
                     if r.status == 200 and body == key:
                         note = "" if cand == root_key_url else "（警告：仅站点路径可读，主机根 404，引擎可能不认）"
                         print(f"OK key 文件公网可读且内容一致 {cand}{note}")
                         return 0
+            except urllib.error.HTTPError:
+                answered = True  # 服务器应答 404/403 = 真的没放对位置
             except Exception:
                 continue
-        print(f"BAD key 文件公网不可读 {root_key_url} / {path_key_url}")
-        return 2
+        if answered:
+            print(f"BAD key 文件公网不可读 {root_key_url} / {path_key_url}")
+            return 2
+        print(f"UNKNOWN key 文件本机测不到（网络层，两个 URL 都没连上）{root_key_url} / {path_key_url}")
+        return 3
     urls = urls_from_sitemap(ROOT)
     if not urls:
         print("BAD sitemap 里没有 URL")
