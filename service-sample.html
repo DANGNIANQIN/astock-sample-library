@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stata / SPSS / Python / Excel 代做 · 交付样例（合成数据）</title>
+<meta name="description" content="统计代做服务的真实交付结构：Stata 回归与中介调节输出、SPSS 信度效度与因子分析、Python 报错修复过程、Excel 透视与图表。样例全部合成数据，先看样例再决定要不要买。">
+<style>
+:root{--bg:#fbfbfa;--fg:#1a1a1a;--mut:#666;--line:#e3e3e0;--accent:#0b6b4f;--card:#fff}
+@media (prefers-color-scheme:dark){
+:root{--bg:#16161a;--fg:#e8e8e6;--mut:#a0a0a0;--line:#2c2c31;--accent:#5ad1a4;--card:#1d1d22}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:16px/1.7 -apple-system,BlinkMacSystemFont,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:22px;line-height:1.35;margin:8px 0 14px}
+h2{font-size:18px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+blockquote{margin:12px 0;padding:10px 12px;border-left:3px solid var(--accent);
+background:var(--card);color:var(--mut);font-size:14px;border-radius:0 6px 6px 0}
+blockquote p{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:var(--card);font-weight:600}
+code,pre{background:var(--card);border-radius:6px;font-size:12.5px;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{padding:1px 5px}
+pre{padding:10px 12px;overflow-x:auto;border:1px solid var(--line)}
+ol,ul{padding-left:22px}li{margin:6px 0}
+.foot{color:var(--mut);font-size:13px}
+.badge{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--accent);
+border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+</style></head>
+<body><div class="wrap">
+<h1>代做服务 · 交付样例<span class="badge">合成数据</span></h1>
+
+<blockquote>
+<p>这不是宣传稿，是<strong>交付物本身的结构</strong>：你付钱之后拿到的东西长什么样，先在这里看完再决定。<br>
+本页所有数字与输出均为<strong>合成数据</strong>（脚本生成的模拟样本），不含任何真实客户资料；你的数据只出现在你自己的交付件里，交付完删原件。</p>
+</blockquote>
+
+<h2>一、Stata：回归 + 中介效应（输出长这样）</h2>
+<p>不是丢给你一个 <code>esttab</code> 截图就算完，交付件里每一项都写清口径：变量怎么构造、缺失怎么处理、为什么用这个模型。</p>
+<table>
+<thead><tr><th>变量</th><th>系数 β</th><th>标准误</th><th>t</th><th>p</th></tr></thead>
+<tbody>
+<tr><td>X（自变量）</td><td>0.412</td><td>0.061</td><td>6.75</td><td>&lt;0.001</td></tr>
+<tr><td>M（中介）</td><td>0.287</td><td>0.058</td><td>4.95</td><td>&lt;0.001</td></tr>
+<tr><td>控制变量（4 个）</td><td>略</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>常数项</td><td>1.204</td><td>0.310</td><td>3.88</td><td>&lt;0.001</td></tr>
+</tbody></table>
+<p>中介部分给的是<strong>间接效应 + Bootstrap 置信区间</strong>，不是「三步法显著就算中介」那种会被审稿人打回来的写法：</p>
+<pre>indirect effect  = 0.118   95% CI [0.052, 0.191]   (Bootstrap 5000 次, 偏差校正)
+direct effect    = 0.294   p &lt; 0.001
+结论：部分中介（间接效应区间不含 0，直接效应仍显著）</pre>
+<p class="foot">交付：<code>.do</code> 全脚本（你换数据能自己重跑）、<code>.log</code> 完整输出、系数表 <code>.csv</code>、中介效应 <code>.csv</code>、一段可直接用的结果解读文字（含边界：哪些话不能说）。</p>
+
+<h2>二、SPSS：信度 / 效度 / 因子（问卷类）</h2>
+<table>
+<thead><tr><th>指标</th><th>结果</th><th>怎么判</th></tr></thead>
+<tbody>
+<tr><td>Cronbach's α（总量表）</td><td>0.873</td><td>≥0.8 良好；同时给「删除某题后的 α」，哪题拖后腿一眼看到</td></tr>
+<tr><td>KMO</td><td>0.842</td><td>≥0.7 适合做因子分析</td></tr>
+<tr><td>Bartlett 球形检验</td><td>χ²=612.4, p&lt;0.001</td><td>显著说明变量间有相关，可降维</td></tr>
+<tr><td>探索性因子分析</td><td>4 因子，累计解释 63.2%</td><td>旋转后载荷表逐题给出，交叉载荷会点出来</td></tr>
+</tbody></table>
+<p class="foot">交付：清洗后 <code>.sav</code> + SPSS 语法 <code>.sps</code>（可重跑）+ 全部表格（Word 可编辑）+ 图表 + 结果解读。</p>
+
+<h2>三、Python：报错修复与数据分析（过程长这样）</h2>
+<p>报错不是「我给你改好了」四个字，交付件里会写清<strong>错在哪、为什么、怎么防</strong>：</p>
+<pre>现象：pandas 合并后行数变多（12,480 → 14,932）
+原因：右表 key 有重复，many-to-one 假设不成立
+修法：右表先去重并保留审计列 df2.groupby(key).size()
+验证：合并前后行数、key 唯一性断言、抽样 20 行人工核对</pre>
+<p class="foot">交付：改好的脚本（改动处带注释）+ 一段能复现的最小代码 + 一句「下次遇到同类问题先查什么」。单次只解一个问题，不打包票。</p>
+
+<h2>四、Excel：透视 / 公式 / 图表</h2>
+<ul>
+<li>透视表：按你给的维度出汇总，附「口径说明」页（每个数字怎么算）；</li>
+<li>公式：动态数组 / XLOOKUP / SUMIFS 组合，附一行说明为什么不用 VLOOKUP；</li>
+<li>图表：柱线组合、双轴、条件格式，配色可直接进汇报。</li>
+</ul>
+<p class="foot">交付：改好的 <code>.xlsx</code> + 一页说明（口径 / 公式含义 / 下次换数据怎么一键刷新）。</p>
+
+<h2>五、能做 / 不做 / 怎么收费</h2>
+<ul>
+<li><strong>能做</strong>：描述统计、交叉表、信度效度、相关、t 检验/方差分析、回归、中介与调节、因子与聚类、图表可视化、结果解读、代码排错与环境配置。</li>
+<li><strong>不做</strong>：不代写论文正文、不伪造或修改原始观测、不承诺任何结论或显著性。数据不支持某条结论，交付件里会直接写「这条不成立」。</li>
+<li><strong>收费</strong>：按题目数与样本量报价，先说口径再报价，不盲报；确认价之后再动手，做完给 1 次免费修改（口径或图表）。</li>
+<li><strong>流程</strong>：你发数据 → 我回「能不能做 / 多久 / 多少钱」（做不了直接说不做）→ 确认后交付第一版 → 1 次免费修改 → 交付后删原件。</li>
+</ul>
+
+<p class="foot">同类免费样本：<a href="questionnaire-report.html">问卷完整报告样板（16 页）</a> · <a href="sample-case.html">A股策略体检样板</a> · <a href="paper-sample-2p.pdf">两页实证输出样板（PDF）</a></p>
+</div>
+<!-- SITE-EXIT -->
+<section style="max-width:860px;margin:2.5rem auto 1rem;padding:1rem 1.1rem;border:1px solid #cfe3ff;background:#f0f7ff;border-radius:8px;font:15px/1.75 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#1c1c1e">
+<b>要直接下单？</b>对号入座，网页打不开就复制编号到闲鱼 App 搜索框。<br>
+· <b>¥49 Stata实证分析（回归/中介/调节/结果解读）</b>：<a href="https://www.goofish.com/item?id=1101673278642" rel="nofollow">闲鱼商品页</a><span style="display:block;margin:2px 0 8px;font-size:12px;color:#666;">编号 <code>1101673278642</code></span>
+· <b>¥19.90 数据分析代做（Python 代码 + 实证指导）</b>：<a href="https://www.goofish.com/item?id=1100737831384" rel="nofollow">闲鱼商品页</a><span style="display:block;margin:2px 0 8px;font-size:12px;color:#666;">编号 <code>1100737831384</code></span>
+· <b>¥15 Stata 数据代分析</b>：<a href="https://www.goofish.com/item?id=1100779019230" rel="nofollow">闲鱼商品页</a><span style="display:block;margin:2px 0 8px;font-size:12px;color:#666;">编号 <code>1100779019230</code></span>
+· <b>¥9.90 问卷数据SPSS分析（信度/效度/回归中介）</b>：<a href="https://www.goofish.com/item?id=1103422374037" rel="nofollow">闲鱼商品页</a><span style="display:block;margin:2px 0 8px;font-size:12px;color:#666;">编号 <code>1103422374037</code></span>
+· <b>¥9.90 Excel表格代做（透视/公式/图表）</b>：<a href="https://www.goofish.com/item?id=1102414031067" rel="nofollow">闲鱼商品页</a><span style="display:block;margin:2px 0 8px;font-size:12px;color:#666;">编号 <code>1102414031067</code></span>
+· <b>¥9.90 Python环境配置与报错修复</b>：<a href="https://www.goofish.com/item?id=1103311458322" rel="nofollow">闲鱼商品页</a><span style="display:block;margin:2px 0 8px;font-size:12px;color:#666;">编号 <code>1103311458322</code></span>
+· <b>¥1 Python代码报错修复（单次一个问题）</b>：<a href="https://www.goofish.com/item?id=1105322128726" rel="nofollow">闲鱼商品页</a><span style="display:block;margin:2px 0 8px;font-size:12px;color:#666;">编号 <code>1105322128726</code></span>
+<span style="color:#6e6e73;font-size:.85rem;display:block;margin-top:.5rem">先看本页样例再买；交付件口径写清、可复算；不承诺任何统计结论的显著性。</span>
+</section>
+<script defer src="hit.js"></script>
+</body></html>
