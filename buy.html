@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A股数据包 · 网页直接下单（电脑可用）</title>
-<meta name="description" content="电脑上闲鱼商品页只给 App、打不开是正常的。这里是不用装 App 的购买入口：留言下单当天回，扫码付款上线即可用；8 个数据包的价格、包内真实行数、免费样本一次看全。">
+<meta name="description" content="电脑上闲鱼商品页只给 App、打不开是正常的。这里是不用装 App 的购买入口：留言下单当天回，扫码付款上线即可用；11 个数据包的价格、包内真实行数、免费样本一次看全。">
 <link rel="canonical" href="https://dangnianqin.github.io/astock-sample-library/buy.html">
 <style>
 :root{--ink:#1a1a1a;--mut:#6b6b6b;--line:#e5e5e5;--bg:#fafaf8;--hi:#0b6b3a;--blue:#1f6feb}
@@ -45,13 +45,35 @@ small{color:var(--mut);font-size:12.5px}
 <div class="box">
 <p><b>① 留言下单（最省事，当天回）</b> —— 留下微信 / QQ / 邮箱任一个，我当天把收款方式和卡密发给你。适合不装闲鱼 App 的人。</p>
 <p><b>② 扫码付款</b> —— 微信/支付宝扫码付，付完填单号后 4 位，我核对后发卡密。收款码上线后即可用（现在若显示"收款码还没上传"，请走 ①）。</p>
-<p><b>③ 闲鱼 App 拍下</b> —— 手机装闲鱼 App，搜下面的宝贝编号，自动发货。</p>
+<p><b>③ 闲鱼 App 拍下</b> —— 手机装闲鱼 App，扫下面任意一个码直接进商品页，自动发货（比输入编号快）。</p>
 </div>
 
-<h2>8 个数据包 · 价格与宝贝编号</h2>
+<div class="box" id="qr-direct">
+<p><b>手机扫一下直达闲鱼商品页</b>（电脑上点链接只会看到空白页，扫码用手机拍最省事）：</p>
+<div style="display:flex;gap:16px;flex-wrap:wrap;">
+  <figure style="margin:0;text-align:center;font-size:12px;color:#555;"><img src="sample/qr_9_9.png" width="132" height="132" alt="¥9.9 六年全量涨停CSV item 1101776774916"><figcaption>¥9.9 六年全量</figcaption></figure>
+  <figure style="margin:0;text-align:center;font-size:12px;color:#555;"><img src="sample/qr_15_9.png" width="132" height="132" alt="¥15.9 每日更新 item 1100855871116"><figcaption>¥15.9 每日更新</figcaption></figure>
+  <figure style="margin:0;text-align:center;font-size:12px;color:#555;"><img src="sample/qr_19_9_seal.png" width="132" height="132" alt="¥19.9 封单明细 item 1106610964480"><figcaption>¥19.9 封单明细</figcaption></figure>
+  <figure style="margin:0;text-align:center;font-size:12px;color:#555;"><img src="sample/qr_19_9_zhaban.png" width="132" height="132" alt="¥19.9 炸板过程包 item 1105908088826"><figcaption>¥19.9 炸板过程</figcaption></figure>
+  <figure style="margin:0;text-align:center;font-size:12px;color:#555;"><img src="sample/qr_9_9_zhaban.png" width="132" height="132" alt="¥9.9 炸板复盘 item 1105213937824"><figcaption>¥9.9 炸板复盘</figcaption></figure>
+</div>
+</div>
+
+<h2>11 个数据包 · 价格与宝贝编号</h2>
 <table>
 <thead><tr><th>商品</th><th>价格</th><th>下单</th></tr></thead>
 <tbody>
+<tr>
+<td><b>A股六年全量涨停数据（2021→2026 快照 · ¥9.9 入口件）</b><br><small>9.8 万+ 行涨停明细 CSV，含连板高度/一字板/次日表现；拍下自动发卡密。想每天更新买下面 ¥15.9 那件</small></td>
+<td class="num">¥9.9</td>
+<td>
+<div class="btns">
+<a class="btn pri" href="https://www.goofish.com/item?id=1101776774916" rel="nofollow">闲鱼商品页</a>
+<a class="btn alt" href="https://github.com/DANGNIANQIN/astock-sample-library/releases">先下免费样本</a>
+</div>
+<small>闲鱼编号 1101776774916（电脑上打不开就扫上面第一个码，用手机拍）</small>
+</td>
+</tr>
 <tr>
 <td><b>沪深A股日线历史数据包（1990–2026 全历史 · 不复权）</b><br><small>上市以来全部日线（开高低收/量额/换手）+ 除权除息事件，41 个文件，CSV 与 parquet 双份；行数点开实时显示，不写死</small></td>
 <td class="num">¥6.88</td>
@@ -61,7 +83,7 @@ small{color:var(--mut);font-size:12.5px}
 <a class="btn" href="https://hermes-pc.tailaa2297.ts.net:10000/pay?p=hist">扫码付款</a>
 <a class="btn alt" href="https://hermes-pc.tailaa2297.ts.net:10000/?p=hist">看包内实数 →</a>
 </div>
-<small>闲鱼编号 1105339593810</small>
+<small>闲鱼件已被平台下架（原编号 1105339593810 已失效，搜不到不是你的问题）；这个包走上面的「留言下单 / 扫码付款」照常当天发货</small>
 </td>
 </tr>
 <tr>
@@ -146,6 +168,30 @@ small{color:var(--mut);font-size:12.5px}
 <a class="btn alt" href="https://hermes-pc.tailaa2297.ts.net:10000/?p=evpack">看包内实数 →</a>
 </div>
 <small>当日发卡密</small>
+</td>
+</tr>
+<tr>
+<td><b>A股涨停封单明细（近 12 个月）</b><br><small>19,610 行 × 14 列：首封时刻 / 收盘封单金额 / 全天最大封单 / 开板次数 / 连板天数，判断封板强度用</small></td>
+<td class="num">¥19.9</td>
+<td>
+<div class="btns">
+<a class="btn pri" href="https://hermes-pc.tailaa2297.ts.net:10000/order?p=lpdetail">留言下单</a>
+<a class="btn" href="https://hermes-pc.tailaa2297.ts.net:10000/pay?p=lpdetail">扫码付款</a>
+<a class="btn alt" href="https://hermes-pc.tailaa2297.ts.net:10000/?p=lpdetail">看包内实数 →</a>
+</div>
+<small>闲鱼编号 1106610964480</small>
+</td>
+</tr>
+<tr>
+<td><b>全市场分钟K线（5/15/30/60 分钟）</b><br><small>2026-02-24→10-22 · 9,213 万根 bar · 9,240 个标的，可直接回测</small></td>
+<td class="num">¥4.88</td>
+<td>
+<div class="btns">
+<a class="btn pri" href="https://hermes-pc.tailaa2297.ts.net:10000/order?p=min5">留言下单</a>
+<a class="btn" href="https://hermes-pc.tailaa2297.ts.net:10000/pay?p=min5">扫码付款</a>
+<a class="btn alt" href="https://hermes-pc.tailaa2297.ts.net:10000/?p=min5">看包内实数 →</a>
+</div>
+<small>闲鱼编号 1104303790516</small>
 </td>
 </tr>
 </tbody>
