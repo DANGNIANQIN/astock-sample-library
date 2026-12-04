@@ -17,17 +17,17 @@
   "up": 3533,
   "down": 1866,
   "limit_up": 91,
-  "limit_down": 14,
+  "limit_down": 15,
   "amount_yi": 16442.8
  },
  "limit_up_table_count": 91,
  "files": {
   "review-table.html": {
-   "sha256": "f7bf1cf729ad3d0d694fbe8944bb169a6aef183ab9e130f2d120a09a1a273592",
+   "sha256": "1d861952634b41cdb3460e803184d8fe7a05373dfc47d06cff971abcb60fbd7b",
    "bytes": 3394
   },
   "review/breadth-20d.csv": {
-   "sha256": "b9976e4d6a1d4c9eb0283b7ad65287fb4c5f159226bad68be93e3f88ee582a0b",
+   "sha256": "1efa95af944e522b820bf4d948cfaf3951aba19a2fd6c73e38b5b680edaa81ba",
    "bytes": 858
   },
   "review/zt-20261201.csv": {
