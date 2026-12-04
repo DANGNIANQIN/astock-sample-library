@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>涨停池封单明细 · 字段与口径（免费看）</title>
+<style>
+body{font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:820px;margin:6vh auto;padding:0 20px;color:#222}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:18px;margin:28px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid #e3e3e3;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#fafafa}
+code{background:#f4f4f4;padding:1px 5px;border-radius:4px}
+.muted{color:#666;font-size:14px}
+a.btn{display:inline-block;background:#0b6bcb;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;margin:8px 8px 0 0}
+</style></head>
+<body>
+<h1>涨停池封单明细 · 近 12 个月</h1>
+<p class="muted">每个交易日涨停个股的明细：<b>首封时刻、收盘封单金额、全天最大封单、开板次数、涨停原因、连板天数</b>。
+免费样本随便下，能自己算的别听我说。</p>
+
+<a class="btn" href="sample/limit_pool_sample_15d.csv">下载免费样本（最近 15 个交易日 · 1,445 行 · 14 列）</a>
+
+<h2>覆盖范围</h2>
+<table>
+<tr><th>项</th><th>值</th></tr>
+<tr><td>窗口</td><td>2025-12-01 → 2026-12-04，246 个交易日</td></tr>
+<tr><td>记录数</td><td>19,610 条（主键 = 交易日 + 代码，零重复）</td></tr>
+<tr><td>板块</td><td>沪深主板 / 创业板 / 科创板；<b>不含北交所</b>（上游池不覆盖）</td></tr>
+<tr><td>更新</td><td>每个交易日收盘后（15:10 之后）增量更新</td></tr>
+<tr><td>格式</td><td>CSV，UTF-8 with BOM，Excel 直接打开不乱码</td></tr>
+</table>
+
+<h2>字段</h2>
+<table>
+<tr><th>列</th><th>说明</th></tr>
+<tr><td>交易日 / 代码 / 名称</td><td>日期与标的</td></tr>
+<tr><td>首封时刻</td><td>当日首次封上涨停价的时间（H:MM）</td></tr>
+<tr><td>涨停原因</td><td>题材归因文本（如「国产CPU+自主智算」）</td></tr>
+<tr><td>连板描述 / 连板天数</td><td>首板 / 2连板 / 3连板…</td></tr>
+<tr><td>收盘封单金额（元）</td><td>收盘时涨停价上的封单金额</td></tr>
+<tr><td>全天最大封单（元）</td><td>当日封单金额峰值</td></tr>
+<tr><td>开板次数</td><td><b>空 = 当日全程未开板</b>（不是缺失值），约占 53%</td></tr>
+<tr><td>收盘价 / 涨幅% / 是否ST / 是否新股</td><td>基础行情字段</td></tr>
+</table>
+
+<h2>数据质量（可自行复核）</h2>
+<ul>
+<li>与独立真值库逐日对账 108 个交易日：无法解释的名单差异最大 <b>4.9%/日</b>，平均 &lt;1%</li>
+<li>封单金额空值率 0%、首封时刻空值率 0%、涨停原因空值率 0.005%</li>
+<li>已知差异成因：北交所不覆盖、2026-07 前 ST 5% 涨跌幅口径、2 元以下低价股涨停价四舍五入</li>
+</ul>
+
+<h2>不包含</h2>
+<ul>
+<li>逐笔委托 / 委托队列 / 集合竞价明细（本地无此数据，不臆造）</li>
+<li>北交所标的</li>
+</ul>
+
+<h2>要全量？</h2>
+<p class="muted">全量 19,610 行在闲鱼按 ¥19.9 发卡密自取，付款后立即下载；数据对不上直接找我退。
+先下上面的免费样本核对字段与口径，觉得有用再买。</p>
+<p class="muted">不给买卖建议、不承诺收益。本页只卖数据。</p>
+<script defer src="hit.js"></script>
+</body></html>
