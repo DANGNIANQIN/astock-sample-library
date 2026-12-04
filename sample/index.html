@@ -71,6 +71,7 @@ th{color:var(--muted);font-weight:600}
   <a href="https://www.goofish.com/item?id=1101776774916" rel="nofollow" style="flex:1 1 150px;text-align:center;padding:9px 12px;background:#ffc107;color:#3a2a00;font-weight:700;border-radius:8px;text-decoration:none;">¥9.9 买断 · 闲鱼拍下 →</a>
   <a href="https://www.goofish.com/item?id=1100855871116" rel="nofollow" style="flex:1 1 150px;text-align:center;padding:9px 12px;background:#fff;color:#8a5a00;border:1px solid #f0c674;font-weight:700;border-radius:8px;text-decoration:none;">¥15.9 每日更新 →</a>
   <a href="https://www.goofish.com/item?id=1105908088826" rel="nofollow" style="flex:1 1 150px;text-align:center;padding:9px 12px;background:#fff;color:#8a5a00;border:1px solid #f0c674;font-weight:700;border-radius:8px;text-decoration:none;">¥19.9 炸板过程包 →</a>
+  <a href="https://www.goofish.com/item?id=1106610964480" rel="nofollow" style="flex:1 1 150px;text-align:center;padding:9px 12px;background:#fff;color:#8a5a00;border:1px solid #f0c674;font-weight:700;border-radius:8px;text-decoration:none;">¥19.9 封单明细包 →</a>
 </div>
 
 <div class="card">
@@ -93,6 +94,15 @@ th{color:var(--muted);font-weight:600}
     <span>最近 30 个交易日的全部「摸到涨停」记录（含事后炸板）× 24 列，含次日真实表现</span></a>
   <a class="file" href="zhaban_intraday_sample_10d.zip">zhaban_intraday_sample_10d.zip
     <span>最近 10 个交易日的 5 分钟过程明细（首次触板时刻 / 开板次数 / 在板分钟）</span></a>
+</div>
+
+<div class="card">
+  <div style="font-weight:600;margin-bottom:6px">涨停封单明细样本（¥19.9 封单额 / 首封时刻包的免费部分）</div>
+  <div class="note" style="margin:-2px 0 8px">判断封板强度，不能只看「有没有涨停」，要看封单额有多大、几点封的、开没开板、几连板。这份是最近 15 个交易日全字段免费样本，口径与付费包一致。</div>
+  <a class="file" href="seal_strength_sample_15d.csv">seal_strength_sample_15d.csv
+    <span>最近 15 个交易日全部涨停明细 × 14 列（首封时刻 / 收盘封单金额 / 全天最大封单 / 开板次数 / 连板天数 / 涨幅% 等）</span></a>
+  <a class="file" href="seal_strength_fields.md">seal_strength_fields.md
+    <span>字段含义、单位、口径红线（封单为未复权盘口快照 / 首封时刻来自分时）</span></a>
 </div>
 
 <div class="card">
@@ -137,7 +147,8 @@ df[["next_open_gap","next_close_pct"]].describe()  # 次日开盘跳空 / 次日
     <li><b>¥15.90 每日自动更新</b>：每交易日收盘后重建、同名覆盖，不用再自己采 —— <a href="https://www.goofish.com/item?id=1100855871116" rel="nofollow">闲鱼商品页</a><span data-buyfix="1" style="display:block;margin:6px 0 0;font-size:12px;color:#666;line-height:1.6;">网页打不开？复制编号 <code>1100855871116</code> 到闲鱼 App 搜索框，或 <a href="fleamarket://item?id=1100855871116" rel="nofollow" style="color:#0b3d91;">在闲鱼 App 内打开</a>。</span></li>
     <li><b>¥19.90 炸板 / 封板过程包</b>：漏在涨停名单外的那一类才最容易套人——14.8 万条「摸到涨停」记录（含没封住的）+ 5 分钟过程明细，先下上面的免费样本核对口径 —— <a href="https://www.goofish.com/item?id=1105908088826" rel="nofollow">闲鱼商品页</a><span data-buyfix="1" style="display:block;margin:6px 0 0;font-size:12px;color:#666;line-height:1.6;">网页打不开？复制编号 <code>1105908088826</code> 到闲鱼 App 搜索框，或 <a href="fleamarket://item?id=1105908088826" rel="nofollow" style="color:#0b3d91;">在闲鱼 App 内打开</a>。</span></li>
     <li><b>¥9.90 炸板复盘数据（开板回封）</b>：只挑开过板的 9,259 条（炸板 6,019 + 回封 3,240），带首次触板/最后封板时刻与开板次数，另附 183 行日汇总 —— 先下 <a href="zhaban_open_sample_15d.csv">15 日免费样本（973 行）</a> / <a href="zhaban_open_fields.md">字段说明</a> —— <a href="https://www.goofish.com/item?id=1105213937824" rel="nofollow">闲鱼商品页</a><span data-buyfix="1" style="display:block;margin:6px 0 0;font-size:12px;color:#666;line-height:1.6;">网页打不开？复制编号 <code>1105213937824</code> 到闲鱼 App 搜索框，或 <a href="fleamarket://item?id=1105213937824" rel="nofollow" style="color:#0b3d91;">在闲鱼 App 内打开</a>。</span></li>
-  </ul>
+    <li><b>¥19.90 涨停封单明细（近 12 个月）</b>：19,610 行 × 14 列——首封时刻 / 收盘封单金额 / 全天最大封单 / 开板次数 / 连板天数，判断封板强度用 —— 先下 <a href="seal_strength_sample_15d.csv">15 日免费样本（1,445 行）</a> / <a href="seal_strength_fields.md">字段说明</a> —— <a href="https://www.goofish.com/item?id=1106610964480" rel="nofollow">闲鱼商品页</a><span data-buyfix="1" style="display:block;margin:6px 0 0;font-size:12px;color:#666;line-height:1.6;">网页打不开？复制编号 <code>1106610964480</code> 到闲鱼 App 搜索框，或 <a href="fleamarket://item?id=1106610964480" rel="nofollow" style="color:#0b3d91;">在闲鱼 App 内打开</a>。</span></li>
+      </ul>
   <p style="margin:10px 0 0;font-size:13px;color:#555;">口径与数据源全部写在各商品描述里；不承诺收益，只交付数据。已购用户遇到口径疑问可直接在闲鱼私信。</p>
 </section>
 <script>
