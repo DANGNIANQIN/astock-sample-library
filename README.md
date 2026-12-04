@@ -8,7 +8,7 @@
 **先看后买**：免费样例就在本仓库（`sample/` 与 Release 里的 `astock-sample-free.zip`，随便下、随便核对）；要全量再走闲鱼，拍前可以先用免费样例对数：
 
 - ¥1 · 复盘模板（真实示例，先花一块钱试一单）→ https://www.goofish.com/item?id=1106371580961
-- ¥6.88 · 全历史日线 1990–2026（1,843 万行 · CSV+parquet · 41 个文件）→ https://www.goofish.com/item?id=1105339593810
+- ¥4.88 · 全市场分钟K线 5/15/30/60 分钟（2026-02-24→10-22 · 9,213 万根 bar · 9,240 个标的）→ https://www.goofish.com/item?id=1104303790516
 - ¥9.9 · 六年全量涨停 CSV（9.8 万+ 行 · 拍下自动发货）→ https://www.goofish.com/item?id=1101776774916
 - ¥15.9 · 每日自动更新版（每交易日收盘后重建重发）→ https://www.goofish.com/item?id=1100855871116
 
@@ -112,7 +112,7 @@ python3 daily_review_sample.py 2026-11-23   # 日报样刊 → day_report_data.j
 
 - 获取全量数据（闲鱼拍下，先看免费样例再决定）：
   - ¥1 复盘模板（含真实示例）→ https://www.goofish.com/item?id=1106371580961
-  - ¥6.88 全历史日线 1990–2026（1,843 万行）→ https://www.goofish.com/item?id=1105339593810
+  - ¥4.88 全市场分钟K线 5/15/30/60 分钟（2026-02-24→10-22 · 9,213 万根 bar）→ https://www.goofish.com/item?id=1104303790516
   - ¥9.9 六年全量涨停 CSV → https://www.goofish.com/item?id=1101776774916
   - ¥15.9 每日自动更新版 → https://www.goofish.com/item?id=1100855871116
 - 代做（策略体检 / 公式代写 / 数据分析帮做）：闲鱼「A股 策略体检 / 公式代写 / 数据分析帮做」
