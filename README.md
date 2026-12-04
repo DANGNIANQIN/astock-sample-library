@@ -7,8 +7,12 @@
 
 **先看后买**：免费样例就在本仓库（`sample/` 与 Release 里的 `astock-sample-free.zip`，随便下、随便核对）；要全量再走闲鱼，拍前可以先用免费样例对数：
 
-- ¥9.9 · 六年全量 CSV（9.8 万+ 行 · 拍下自动发货）→ https://www.goofish.com/item?id=1101776774916
+- ¥1 · 复盘模板（真实示例，先花一块钱试一单）→ https://www.goofish.com/item?id=1106371580961
+- ¥6.88 · 全历史日线 1990–2026（1,843 万行 · CSV+parquet · 41 个文件）→ https://www.goofish.com/item?id=1105339593810
+- ¥9.9 · 六年全量涨停 CSV（9.8 万+ 行 · 拍下自动发货）→ https://www.goofish.com/item?id=1101776774916
 - ¥15.9 · 每日自动更新版（每交易日收盘后重建重发）→ https://www.goofish.com/item?id=1100855871116
+
+> 桌面浏览器打开闲鱼商品页常常只有一个通用空壳（不是链接坏了）。**复制上面的商品编号，进闲鱼 App 搜索框粘贴**即可打开。
 
 **不想走闲鱼、或者要的字段不在上面**：直接在这里开一个 [数据询价 issue](../../issues/new?template=data-inquiry.yml) ——
 写清字段、时间范围、用途，我按询价回（能给样例的当场给样例）。不荐股、不承诺收益、不预测涨跌；卖的是数据和口径体检，不是建议。
@@ -107,7 +111,9 @@ python3 daily_review_sample.py 2026-11-23   # 日报样刊 → day_report_data.j
 ## 联系方式
 
 - 获取全量数据（闲鱼拍下，先看免费样例再决定）：
-  - ¥9.9 六年全量 CSV → https://www.goofish.com/item?id=1101776774916
+  - ¥1 复盘模板（含真实示例）→ https://www.goofish.com/item?id=1106371580961
+  - ¥6.88 全历史日线 1990–2026（1,843 万行）→ https://www.goofish.com/item?id=1105339593810
+  - ¥9.9 六年全量涨停 CSV → https://www.goofish.com/item?id=1101776774916
   - ¥15.9 每日自动更新版 → https://www.goofish.com/item?id=1100855871116
 - 代做（策略体检 / 公式代写 / 数据分析帮做）：闲鱼「A股 策略体检 / 公式代写 / 数据分析帮做」
 - 落地页：https://dangnianqin.github.io/astock-sample-library/
