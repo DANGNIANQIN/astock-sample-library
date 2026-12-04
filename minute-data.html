@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股全市场 5/15/30/60 分钟K线 2026 · 样例与口径</title>
+<style>
+:root{--ink:#1a1a1a;--mut:#6b6b6b;--line:#e5e5e5;--bg:#fafaf8;--hi:#0b6b3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:23px;line-height:1.35;margin:0 0 6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:22px}
+h2{font-size:17px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+p{margin:10px 0} li{margin:6px 0}
+code{background:#f1f1ee;padding:1px 5px;border-radius:4px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;background:#fcfcfa}
+.note{border-left:3px solid var(--hi);background:#fff;padding:10px 14px;margin:16px 0;font-size:14px}
+.warn{border-left-color:#b0453a;color:#7a2f27;background:#fdf6f5}
+.kpi{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.kpi div{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:19px}
+.kpi span{color:var(--mut);font-size:12px}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+</style></head><body><div class="wrap">
+
+<h1>A股全市场 5 / 15 / 30 / 60 分钟K线</h1>
+<div class="sub">2026-02-24 → 2026-10-22，沪深京全部标的，92,129,176 根 bar。不复权原始成交价，CSV 解压即用，不需要账号或接口。</div>
+
+<div class="kpi">
+  <div><b>92,129,176</b><span>根 bar</span></div>
+  <div><b>9,240</b><span>标的（5分钟）</span></div>
+  <div><b>136</b><span>交易日</span></div>
+  <div><b>99.98%</b><span>分钟合成日线与日线库一致</span></div>
+</div>
+
+<div class="note warn">
+<b>先把边界说清，免得你买完才发现：</b><br>
+· 时间范围只有 <b>2026-02-24 → 2026-10-22</b>，不是 2000 年至今，也<b>不是每日更新</b>。<br>
+· <b>2026-10-22 之后没有全市场数据</b>（数据源 10-23 起只剩指数）。<br>
+· 其中 <b>13 个交易日被剔除</b>（当日 bar 数不足 3000，数据源断档）：2026-10-23、2026-10-26、2026-10-27、2026-10-28、2026-10-29、2026-10-30…<br>
+· 分月天数不均，见下表；低于 20 天的月份是数据源缺数，不是我漏导。<br>
+· 价格是成交价原值（<b>不复权</b>）。不含集合竞价单独 bar、不含盘口与逐笔。
+</div>
+
+<h2>先下样例（不用注册）</h2>
+<p><a href="sample/minute_5m_sample_20d_6stocks.csv">sample/minute_5m_sample_20d_6stocks.csv</a>
+—— 6 只票（600519 / 000001 / 300750 / 688981 / 002594 / 601318）最近 20 个交易日的全部 5 分钟 bar，
+就是交付文件的原样格式，可以直接对字段、对价格、对成交量。</p>
+<p>对数方法：挑一天，把这 48 根 bar 的 volume 加起来，应等于日线成交量的股数；
+open 取第一根、close 取最后一根，也应与日线一致。</p>
+
+<h2>分月覆盖（5 分钟）</h2>
+<table><tr><th>月份</th><th>交易日</th><th>标的数</th></tr>
+<tr><td>2026-02</td><td>4</td><td>8,752</td></tr>
+<tr><td>2026-03</td><td>22</td><td>8,788</td></tr>
+<tr><td>2026-04</td><td>21</td><td>8,844</td></tr>
+<tr><td>2026-05</td><td>18</td><td>8,878</td></tr>
+<tr><td>2026-06</td><td>4</td><td>8,983</td></tr>
+<tr><td>2026-07</td><td>14</td><td>8,927</td></tr>
+<tr><td>2026-08</td><td>21</td><td>8,989</td></tr>
+<tr><td>2026-09</td><td>21</td><td>9,052</td></tr>
+<tr><td>2026-10</td><td>11</td><td>9,161</td></tr>
+</table>
+
+<h2>四个文件</h2>
+<table><tr><th>文件</th><th>周期</th><th>行数</th><th>大小</th></tr>
+<tr><td><code>min5_2026.csv.gz</code></td><td>5 分钟</td><td>58,186,848</td><td>865 MB</td></tr>
+<tr><td><code>min15_2026.csv.gz</code></td><td>15 分钟</td><td>19,395,616</td><td>325 MB</td></tr>
+<tr><td><code>min30_2026.csv.gz</code></td><td>30 分钟</td><td>9,697,808</td><td>172 MB</td></tr>
+<tr><td><code>min60_2026.csv.gz</code></td><td>60 分钟</td><td>4,848,904</td><td>91 MB</td></tr>
+</table>
+
+<h2>字段</h2>
+<table>
+<tr><th>列</th><th>含义</th></tr>
+<tr><td><code>code</code></td><td>6 位纯数字，<b>不带市场后缀</b>（600519 不是 600519.SH）</td></tr>
+<tr><td><code>market</code></td><td>sh / sz / bj</td></tr>
+<tr><td><code>kind</code></td><td>stock / fund / index / bond / other</td></tr>
+<tr><td><code>tf</code></td><td>周期分钟数</td></tr>
+<tr><td><code>dt</code></td><td>bar 的<b>右端点</b>：09:35 这根覆盖 09:30–09:35</td></tr>
+<tr><td><code>open/high/low/close</code></td><td>周期内开高低收，2 位小数，不复权</td></tr>
+<tr><td><code>volume</code></td><td>成交量，单位<b>股</b>（不是手）</td></tr>
+<tr><td><code>amount</code></td><td>成交额，单位<b>元</b></td></tr>
+</table>
+
+<h2>自校验（不是嘴上说一致）</h2>
+<p>把 58,186,848 根 5 分钟 bar 按 (代码, 日) 聚合成日线，与本地日线库逐字段比：
+可比 <b>705,985</b> 组 code-day，价（开/高/低/收）不一致 <b>125</b> 组
+⇒ 一致率 <b>99.982%</b>；量与日线偏差 &gt;0.5% 的 <b>41</b> 组。</p>
+
+<footer>
+历史数据不是投资建议，不承诺任何收益。任何策略请自己扣佣金、印花税、滑点后再算。<br>
+页面生成时间 2026-12-04 13:40:51，数字全部由打包产物 manifest 生成。
+</footer>
+</div></body></html>
