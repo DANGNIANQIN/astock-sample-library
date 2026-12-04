@@ -14,7 +14,7 @@
 
 > 桌面浏览器打开闲鱼商品页常常只有一个通用空壳（不是链接坏了）。**复制上面的商品编号，进闲鱼 App 搜索框粘贴**即可打开。
 
-**不想走闲鱼、或者要的字段不在上面**：直接在这里开一个 [数据询价 issue](../../issues/new?template=data-inquiry.yml) ——
+**不想走闲鱼、或者要的字段不在上面**：直接在这里开一个 [数据询价 issue](issues/new?template=data-inquiry.yml) ——
 写清字段、时间范围、用途，我按询价回（能给样例的当场给样例）。不荐股、不承诺收益、不预测涨跌；卖的是数据和口径体检，不是建议。
 
 > ⭐ **这些免费样例 / 体检器对你有用的话，点右上角 Star**——不花钱，但能让更多做 A 股量化的同学在 GitHub 搜到这份数据和工具，也是这个仓库继续免费更新的动力。
@@ -121,6 +121,6 @@ python3 daily_review_sample.py 2026-11-23   # 日报样刊 → day_report_data.j
 ## 许可
 
 - 代码与静态页（`*.py` / `*.js` / `*.html`）：MIT，见 [LICENSE](LICENSE)
-- 免费样例数据（Release 里的 `astock-sample-free.zip`、`sample/` 下的近 40 交易日 CSV）：**CC BY 4.0**，署名后可自由使用与再分发，详见 [sample/DATA-LICENSE.txt](sample/DATA-LICENSE.txt)
+- 免费样例数据（Release 里的 `astock-sample-free.zip`，内含按交易日滚动的近 40 交易日明细；仓库 `sample/` 下是近 30 交易日 CSV `limitup_sample_30d.csv` + 十几个专题样例）：**CC BY 4.0**，署名后可自由使用与再分发，详见 [sample/DATA-LICENSE.txt](sample/DATA-LICENSE.txt)
 - 全量历史数据（2021 起全量，行数/股票数/交易日以 [live/meta.json](live/meta.json) 为准，每日增长）：付费项，不在本仓库分发
 - 数据来源：交易所公开日线派生（未复权价与成交量），不含任何付费数据源
