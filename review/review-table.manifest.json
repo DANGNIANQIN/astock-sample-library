@@ -13,21 +13,21 @@
  },
  "breadth_latest": {
   "date": "2026-12-04",
-  "listed": 5794,
-  "up": 458,
-  "down": 5063,
+  "listed": 5829,
+  "up": 460,
+  "down": 5096,
   "limit_up": 39,
   "limit_down": 66,
-  "amount_yi": 20051.4
+  "amount_yi": 20400.9
  },
  "limit_up_table_count": 39,
  "files": {
   "review-table.html": {
-   "sha256": "e1c2a3941448279b6942b8669ec4017bd51d75ecfaa90c9b740195badbd7eeb3",
+   "sha256": "5c64602a607d6108e0beda096f9960a659eb8b8c66cbd48684dd5c03f94192c5",
    "bytes": 3393
   },
   "review/breadth-20d.csv": {
-   "sha256": "da8fe9150f3a31d4c3be3150c1ae8a7e860515caec7a6cdbd1f9eed8c1975385",
+   "sha256": "c294fc702b3e76fcba9e5fb599ea8527faa8d8bf73a50036ece76c5e0dbfbef7",
    "bytes": 858
   },
   "review/zt-20261202.csv": {
@@ -39,7 +39,7 @@
    "bytes": 4280
   },
   "review/zt-20261204.csv": {
-   "sha256": "3bb4cbdb34174bbfe70589b9319e6a356a2137621e25e0fc9ecde9b10b5d7112",
+   "sha256": "3ccf02de0bb8c673666265c4c0a3c0393718d233cf624bfcabad8e06d892519e",
    "bytes": 1870
   }
  }
