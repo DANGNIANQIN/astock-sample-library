@@ -73,15 +73,18 @@
 
   beacon('view', '');
 
-  // 商品出口点击（goofish 商品页 / fleamarket 深链）。捕获阶段，外层包裹不影响。
+  // 商品出口点击（店铺首页 data-item / goofish 商品页 / fleamarket 深链）。捕获阶段，外层包裹不影响。
+  // 2026-12-06 起主链指向店铺首页：`www.goofish.com/item?id=` 对未登录访客一律跳首页（四次实测），
+  // 所以出口锚改成 href=personal?userId= + data-item=<id>，靠 data-item 记 to=<id>。
   try {
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (!a) return;
       var href = a.getAttribute('href') || '';
       var m = href.match(/goofish\.com\/item\?id=(\d+)/) || href.match(/^fleamarket:\/\/item\?id=(\d+)/);
-      if (!m) return;
-      beacon('exit', m[1], true);
+      var to = m ? m[1] : (a.getAttribute('data-item') || '');
+      if (!to) return;
+      beacon('exit', to, true);
     }, true);
   } catch (e) {}
 })();
