@@ -1,0 +1,205 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免费样例报告 · 封板三件套到底有没有用（方法演示）</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#1a1a1a;padding:20px 14px;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.06);padding:26px 20px}
+h1{font-size:20px;margin:0 0 8px}h2{font-size:17px;margin:22px 0 8px;border-bottom:1px solid #eee;padding-bottom:6px}h3{font-size:15px;margin:16px 0 6px}
+p,li{font-size:14px}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}th,td{border:1px solid #e2e4e8;padding:6px 8px;text-align:left}th{background:#fafafa}
+blockquote{margin:10px 0;padding:8px 12px;background:#f7f9fc;border-left:3px solid #ffd400;color:#555;font-size:13px}
+strong{color:#1a1a1a}.cta{display:block;text-align:center;margin:22px 0 6px;padding:15px;background:#ffd400;color:#1a1a1a;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px}
+.note{text-align:center;font-size:12px;color:#aaa;margin-top:6px}
+</style></head><body><div class="wrap">
+<h1>样例报告：封板三件套到底有没有用</h1>
+<blockquote>
+<p>这是<strong>真实数据</strong>跑出来的样例，你可以照这个格式验收我的活。
+口径写在第一页，任何人都能复算。</p>
+</blockquote>
+<h2>一、口径（先看这段，再看结论）</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据源</td>
+<td>东方财富涨停池公开接口 <code>push2ex.eastmoney.com/getTopicZTPool</code></td>
+</tr>
+<tr>
+<td>字段</td>
+<td>首次封板时间 <code>fbt</code>、最后封板时间 <code>lbt</code>、封板资金 <code>fund</code>、炸板次数 <code>zbc</code>、连板数 <code>lbc</code></td>
+</tr>
+<tr>
+<td>区间</td>
+<td>2026-09-24 至 2026-10-22，<strong>15 个交易日，699 条可用记录</strong>（10-23 那批经校验是 10-22 的复制，已剔除）</td>
+</tr>
+<tr>
+<td>判据</td>
+<td>次日是否仍在涨停池（=次日继续涨停）</td>
+</tr>
+<tr>
+<td>基准</td>
+<td>全体样本次日连板率 <strong>21.9%</strong></td>
+</tr>
+<tr>
+<td>说明</td>
+<td>样本仅 15 个交易日，够看方向，不够下结论</td>
+</tr>
+</tbody>
+</table>
+<h2>二、三个特征，逐项检验</h2>
+<h3>1. 首次封板时间（差异最大）</h3>
+<table>
+<thead>
+<tr>
+<th>首次封板时间</th>
+<th style="text-align: right;">样本</th>
+<th style="text-align: right;">次日连板率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9:25 集合竞价一字</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;"><strong>57.9%</strong></td>
+</tr>
+<tr>
+<td>9:26–9:45 开盘秒板</td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">22.6%</td>
+</tr>
+<tr>
+<td>9:46–10:00</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">13.3%</td>
+</tr>
+<tr>
+<td>10:00–11:30</td>
+<td style="text-align: right;">171</td>
+<td style="text-align: right;">11.7%</td>
+</tr>
+<tr>
+<td>13:00 之后</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">17.8%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读法</strong>：越早封越强，但 10 点后封的反而好于 9:46–10:00——那一档是"想封封不上"的犹豫盘。</p>
+<h3>2. 封单资金（单调性最好）</h3>
+<table>
+<thead>
+<tr>
+<th>封单档位</th>
+<th style="text-align: right;">样本</th>
+<th style="text-align: right;">中位封单</th>
+<th style="text-align: right;">次日连板率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>后 25%</td>
+<td style="text-align: right;">175</td>
+<td style="text-align: right;">0.19 亿</td>
+<td style="text-align: right;">10.9%</td>
+</tr>
+<tr>
+<td>25–50%</td>
+<td style="text-align: right;">175</td>
+<td style="text-align: right;">0.42 亿</td>
+<td style="text-align: right;">18.3%</td>
+</tr>
+<tr>
+<td>50–75%</td>
+<td style="text-align: right;">174</td>
+<td style="text-align: right;">0.67 亿</td>
+<td style="text-align: right;">21.8%</td>
+</tr>
+<tr>
+<td><strong>前 25%</strong></td>
+<td style="text-align: right;">175</td>
+<td style="text-align: right;"><strong>1.46 亿</strong></td>
+<td style="text-align: right;"><strong>36.6%</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>3. 炸板次数</h3>
+<table>
+<thead>
+<tr>
+<th>炸板次数</th>
+<th style="text-align: right;">样本</th>
+<th style="text-align: right;">次日连板率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 次</td>
+<td style="text-align: right;">352</td>
+<td style="text-align: right;">25.9%</td>
+</tr>
+<tr>
+<td>1–2 次</td>
+<td style="text-align: right;">249</td>
+<td style="text-align: right;">18.9%</td>
+</tr>
+<tr>
+<td>3–9 次</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">14.3%</td>
+</tr>
+<tr>
+<td>10 次以上</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">28.6%（样本太少，不可信）</td>
+</tr>
+</tbody>
+</table>
+<h2>三、组合：这才是能用的部分</h2>
+<p>条件：<strong>首次封板 ≤9:45 + 封单 &gt; 中位数 + 零炸板</strong></p>
+<table>
+<thead>
+<tr>
+<th>分组</th>
+<th style="text-align: right;">样本</th>
+<th style="text-align: right;">次日连板率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「强」结构</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;"><strong>46.7%</strong></td>
+</tr>
+<tr>
+<td>其余</td>
+<td style="text-align: right;">577</td>
+<td style="text-align: right;">16.6%</td>
+</tr>
+<tr>
+<td>差异</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>+30.1 个百分点</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>四、这份报告<strong>不能</strong>说明什么（必读）</h2>
+<ol>
+<li><strong>不能说明你能赚钱。</strong> 这里测的是"次日还敢不敢涨停"，不是"你买进去的收益"。</li>
+<li><strong>一字板买不进。</strong> 9:25 那档最好看，但你在集合竞价大概率排不上；能买到的大多是开盘秒板那一档。</li>
+<li><strong>样本只有 15 个交易日。</strong> 遇到退潮期，整套结构会同时失效——不是这套规则错，是环境变了。</li>
+<li><strong>没有算手续费和滑点。</strong> 短线高频，这部分会吃掉一两个点。</li>
+</ol>
+<h2>五、怎么复算</h2>
+<p>这页每个数字都由本机 DB 现算，命令（结果逐字节相同）：</p>
+<pre><code>/usr/bin/python3 build_sample_html.py --asof 2026-10-22 --check
+数据：东财 getTopicZTPool，date=交易日，pagesize=500
+判据：次日 (date,code) 是否仍出现在当日涨停池
+分组：first_seal ≤ 094500；seal_fund &gt; 中位数；break_times == 0
+</code></pre>
+<p>需要我把这套逻辑跑在<strong>你自己的指标</strong>上？拍 ¥199 诊断，48 小时给一页报告。</p>
+<a class="cta" href="/">← 返回首页（买过输卡密下载 / 想要工具包看说明）</a>
+<p class="note">样例报告 · 方法演示（数据截至 2026-10-22、样本仅 15 个交易日，够看方向、不够下结论）· 真实数据可用本机一条命令复算</p>
+</div></body></html>
