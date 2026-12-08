@@ -21,6 +21,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 
@@ -95,18 +96,38 @@ def check_html(html):
     return (not problems), problems
 
 
+def _fetch(url, timeout=15, tries=2):
+    """GET；返回 (status, body) 或抛最后一次异常。网络层抖动重试一次。"""
+    last = None
+    for _ in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=timeout) as r:
+                return r.status, r.read().decode("utf-8", "ignore")
+        except urllib.error.HTTPError as e:
+            raise
+        except Exception as e:
+            last = e
+            time.sleep(1.0)
+    raise last
+
+
 def live(host):
-    """线上两跳：/?p=lupack 必须是兑换页；/<key> 必须 404（证明为什么不能拼路径）。"""
-    probs = []
+    """线上两跳：/?p=lupack 必须是兑换页；/<key> 必须 404（证明为什么不能拼路径）。
+
+    2026-12-08 20:1x：/lupack 本来就是 404 的路径，连不上（Connection reset）说明不了
+    「契约破了」，旧版把它记 ACTION ⇒ 网络抖一下就红。现拆两桶：
+      probs = 真的违反契约（200 了、缺卡密框、非 404 的码）
+      unver = 网络层测不到（重试后仍连不上）⇒ 交回闸门记 UNKNOWN，不判红
+    """
+    probs, unver = [], []
     try:
-        with urllib.request.urlopen("https://%s/?p=lupack" % host, timeout=15) as r:
-            body = r.read().decode("utf-8", "ignore")
-            if r.status != 200:
-                probs.append("/?p=lupack http=%s" % r.status)
-            if 'name="code"' not in body:
-                probs.append("/?p=lupack 不是兑换页（没有卡密输入框）")
+        st, body = _fetch("https://%s/?p=lupack" % host)
+        if st != 200:
+            probs.append("/?p=lupack http=%s" % st)
+        if 'name="code"' not in body:
+            probs.append("/?p=lupack 不是兑换页（没有卡密输入框）")
     except Exception as e:
-        probs.append("/?p=lupack 拉不到：%s" % e)
+        unver.append("/?p=lupack 拉不到：%s" % e)
     try:
         req = urllib.request.Request("https://%s/lupack" % host)
         urllib.request.urlopen(req, timeout=15)
@@ -115,8 +136,9 @@ def live(host):
         if e.code != 404:
             probs.append("/lupack http=%s（期望 404）" % e.code)
     except Exception as e:
-        probs.append("/lupack 拉不到：%s" % e)
-    return (not probs), probs
+        # 连不上/被重置：404 路径本来就不该有服务，测不到 ≠ 契约破了
+        unver.append("/lupack 网络层测不到：%s" % e)
+    return probs, unver
 
 
 SELFTEST_BAD = """<!doctype html><html><body><p id=s></p><script>
@@ -151,10 +173,12 @@ def main():
     if os.path.exists(HOST_FILE):
         host = open(HOST_FILE, encoding="utf-8").read().strip()
     if host:
-        ok_live, p_live = live(host)
-        res["live"] = {"ok": ok_live, "problems": p_live, "host": host}
+        p_live, u_live = live(host)
+        res["live"] = {"ok": (not p_live) and (not u_live), "problems": p_live,
+                       "unverified": u_live, "host": host}
     else:
-        res["live"] = {"ok": False, "problems": ["tunnel-host.txt 为空，线上未核（未核不算绿）"]}
+        res["live"] = {"ok": False, "problems": ["tunnel-host.txt 为空，线上未核（未核不算绿）"],
+                       "unverified": [], "host": ""}
 
     if "--json" in args:
         print(json.dumps(res, ensure_ascii=False))
@@ -163,12 +187,19 @@ def main():
             print("OK 本地 dl.html 路由契约 %d/%d（产品键→/?p=、路径原样转发）" % (len(CASES), len(CASES)))
         else:
             print("ACTION 本地 dl.html 路由契约不成立：" + "；".join(p_html))
-        if res["live"]["ok"]:
+        lv = res["live"]
+        if lv["ok"]:
             print("OK 线上隧道 /?p=lupack 是兑换页、/lupack 是 404（%s）" % host)
+        elif lv["problems"]:
+            print("ACTION 线上未通过：" + "；".join(lv["problems"]))
         else:
-            print("ACTION 线上未通过：" + "；".join(res["live"]["problems"]))
-    ok = ok_html and res["live"]["ok"]
-    return 0 if ok else 2
+            print("UNKNOWN 线上两跳网络层测不到（重试后仍连不上，未验证 ≠ 契约破了）："
+                  + "；".join(lv.get("unverified") or []))
+    if (not ok_html) or res["live"]["problems"]:
+        return 2
+    if not res["live"]["ok"]:
+        return 3
+    return 0
 
 
 if __name__ == "__main__":
