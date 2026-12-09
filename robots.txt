@@ -3,4 +3,6 @@ Allow: /
 
 # 同一份文件服务两个主机，各自的 sitemap 分列（爬虫只读取自己主机那条也算数）
 Sitemap: https://dangnianqin.github.io/astock-sample-library/sitemap.xml
-Sitemap: https://zc2664-b365m-d2v.tailaa2297.ts.net/sitemap-ts.xml
+# 根目录 /sitemap.xml 是 Pages 那份（loc 全指向 github.io，大陆打不开）；
+# 买家真正走的是 Funnel，故它那条必须放子路径，loc 全指向 ts.net。
+Sitemap: https://zc2664-b365m-d2v.tailaa2297.ts.net/ts/sitemap.xml
