@@ -67,7 +67,7 @@ def local_file_for(root: Path, rel: str) -> Path:
     return root / rel
 
 
-def render(root: Path, paths, dates) -> str:
+def render(root: Path, paths, dates, base: str = BASE) -> str:
     bad = []
     rows = []
     for rel in paths:
@@ -86,7 +86,7 @@ def render(root: Path, paths, dates) -> str:
         if not lm:
             bad.append(f"{rel}: git 无提交日期 ⇒ 不写假的 lastmod")
             continue
-        rows.append((BASE + rel, lm))
+        rows.append((base + rel, lm))
     if bad:
         print("BAD:\n  " + "\n  ".join(bad))
         print("（新增页面请先 git add/commit，再 --write；不填 DATE=今天 这种假 lastmod）")
@@ -146,17 +146,23 @@ def main():
         selftest()
         return 0
     paths = collect_paths(ROOT)
-    text = render(ROOT, paths, git_lastmods(ROOT))
-    target = ROOT / "sitemap.xml"
+    base, out = BASE, "sitemap.xml"
+    for i, a in enumerate(sys.argv):
+        if a == "--base" and i + 1 < len(sys.argv):
+            base = sys.argv[i + 1].rstrip("/") + "/"
+        if a == "--out" and i + 1 < len(sys.argv):
+            out = sys.argv[i + 1]
+    text = render(ROOT, paths, git_lastmods(ROOT), base)
+    target = ROOT / out
     if "--check" in sys.argv:
         cur = target.read_text(encoding="utf-8") if target.is_file() else ""
         if cur != text:
-            print(f"BAD sitemap.xml 与现况不符（{len(paths)} 个页面）；应运行 --write")
+            print(f"BAD {out} 与现况不符（{len(paths)} 个页面）；应运行 --write")
             return 2
-        print(f"OK sitemap.xml = {len(paths)} 个页面，lastmod 全部取自 git 提交日期")
+        print(f"OK {out} = {len(paths)} 个页面，lastmod 全部取自 git 提交日期")
         return 0
     target.write_text(text, encoding="utf-8")
-    print(f"WROTE sitemap.xml {len(paths)} 个页面 / {target.stat().st_size}B")
+    print(f"WROTE {out} {len(paths)} 个页面 / {target.stat().st_size}B base={base}")
     return 0
 
 
