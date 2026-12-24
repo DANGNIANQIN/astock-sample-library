@@ -1,48 +1,48 @@
 {
- "updated_at": "2026-12-23T00:25:24+08:00",
- "last_trade_date": "2026-12-22",
- "rows": 100192,
- "prev_rows": 100194,
- "trading_days": 1442,
- "stocks": 5398,
+ "updated_at": "2026-12-24T11:07:37+08:00",
+ "last_trade_date": "2026-12-23",
+ "rows": 100227,
+ "prev_rows": 100192,
+ "trading_days": 1443,
+ "stocks": 5399,
  "latest": {
-  "limit_up": 36,
-  "streak2plus": 13,
-  "one_word": 3,
-  "max_streak": 4,
+  "limit_up": 35,
+  "streak2plus": 6,
+  "one_word": 2,
+  "max_streak": 5,
   "st_count": null,
   "excl_st": null,
   "caliber_note": "2026-07-06 起主板 ST 涨跌幅也是 10%，价格上无法识别 ST，本字段留空（不给假 0）"
  },
  "preview": {
-  "note": "公开页只放窗口预览；全量 2021 起（约 100192 行）在付费包里",
+  "note": "公开页只放窗口预览；全量 2021 起（约 100227 行）在付费包里",
   "detail_days": 40,
-  "detail_rows": 3074,
+  "detail_rows": 3037,
   "detail_covers_trading_days": 40,
   "senti_days": 120,
   "files": {
-   "涨停明细_近40交易日.csv": 338839,
-   "情绪日度_近120交易日.csv": 8617,
+   "涨停明细_近40交易日.csv": 334767,
+   "情绪日度_近120交易日.csv": 8584,
    "连板统计.csv": 1221
   }
  },
  "full": {
   "note": "本地导出，不上公网",
   "files": {
-   "涨停明细_2021-2026.csv": 10652293,
-   "情绪日度.csv": 102135,
+   "涨停明细_2021-2026.csv": 10656210,
+   "情绪日度.csv": 102048,
    "连板统计.csv": 1221
   }
  },
  "sample": {
   "note": "免费样本，与 /live/ 同日刷新",
-  "last_date": "2026-12-22",
-  "first_date": "2026-11-11",
-  "rows": 2337,
+  "last_date": "2026-12-23",
+  "first_date": "2026-11-12",
+  "rows": 2287,
   "trading_days": 30,
   "files": {
-   "limitup_sample_30d.csv": 257527,
-   "sentiment_daily.csv": 30505,
+   "limitup_sample_30d.csv": 252068,
+   "sentiment_daily.csv": 30525,
    "streak_stats.csv": 1221
   }
  }
